@@ -128,10 +128,6 @@ export function MenuSection() {
             )}
           </div>
         ))}
-        <p className="pt-8 text-sm text-ink-soft">
-          Allergen information is listed on every dish. Tell us about allergies when you order — our kitchen handles
-          all 14 major allergens, so we can&apos;t guarantee any dish is completely free of traces.
-        </p>
       </div>
     </section>
   )

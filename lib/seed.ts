@@ -12,11 +12,11 @@ export const seedSettings: Settings = {
   description:
     "Smokehouse-style spit roast from Fiji. Meat cooked low and slow over real fire, carved to order and served by the plate or the tray.",
   logoUrl: "/images/spitroast-logo.svg",
-  // TODO: replace the email and address placeholders with the real details.
+  // TODO: replace the email placeholder with the real one.
   phone: "+679 918 5157",
   email: "hello@example.com",
-  addressLine: "Street address to be added",
-  city: "Fiji",
+  addressLine: "7 Naimawi Street",
+  city: "Lami, Fiji",
   postcode: "",
   mapUrl: "https://www.facebook.com/spitroastfiji/",
   timezone: "Pacific/Fiji",
