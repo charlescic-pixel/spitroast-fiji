@@ -159,8 +159,11 @@ export function MenuSection() {
             className="grid scroll-mt-[4.5rem] gap-x-12 md:scroll-mt-12 border-b border-line py-12 last:border-b-0 md:py-16 lg:grid-cols-[15rem_minmax(0,1fr)]"
           >
             <div className="mb-6 lg:mb-0">
-              <h3 className="font-display text-3xl tracking-[-0.01em] lg:sticky lg:top-40">{g.name}</h3>
-              {g.note ? <p className="mt-1 text-sm text-ink-soft lg:sticky lg:top-[12.75rem]">{g.note}</p> : null}
+              {/* Title and note stick together, so a long title that wraps can never run into the note. */}
+              <div className="lg:sticky lg:top-40">
+                <h3 className="font-display text-3xl tracking-[-0.01em]">{g.name}</h3>
+                {g.note ? <p className="mt-1 text-sm text-ink-soft">{g.note}</p> : null}
+              </div>
             </div>
             {g.dishes.every((d) => d.bookingPrices?.length) ? (
               <BookingTable dishes={g.dishes} />
