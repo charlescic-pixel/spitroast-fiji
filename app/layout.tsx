@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next"
-import { Fraunces, Instrument_Sans } from "next/font/google"
+import { Alfa_Slab_One, Barlow } from "next/font/google"
 import { Toaster } from "sonner"
 import { getStorefrontData } from "@/lib/data/storefront"
 import "./globals.css"
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const slab = Alfa_Slab_One({
+  variable: "--font-slab",
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
+  weight: "400",
   display: "swap",
 })
 
-const instrument = Instrument_Sans({
+const barlow = Barlow({
   variable: "--font-body",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 })
 
@@ -34,14 +35,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f1ebe0",
+  themeColor: "#e4d6bd",
   width: "device-width",
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${instrument.variable} antialiased`}>
+    <html lang="en" className={`${slab.variable} ${barlow.variable} antialiased`}>
       <body className="min-h-svh">
         {children}
         <Toaster

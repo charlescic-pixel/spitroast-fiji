@@ -41,7 +41,7 @@ export function SiteFooter() {
             <Link href="/#visit" className="text-paper/85 hover:text-paper">Hours & location</Link>
             {settings.instagramUrl ? (
               <a href={settings.instagramUrl} target="_blank" rel="noreferrer" className="text-paper/85 hover:text-paper">
-                Instagram
+                {/facebook\.com/i.test(settings.instagramUrl) ? "Facebook" : "Instagram"}
               </a>
             ) : null}
           </nav>

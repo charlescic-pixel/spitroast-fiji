@@ -21,13 +21,13 @@ export function Wordmark({ className }: { className?: string }) {
   const { settings } = useStore()
   if (settings.logoUrl) {
     return (
-      <span className={cn("relative block h-9 w-32", className)}>
+      <span className={cn("relative block h-14 w-48 sm:h-[4.5rem] sm:w-64", className)}>
         <Image
           src={settings.logoUrl}
           alt={settings.name}
           fill
-          sizes="128px"
-          unoptimized={settings.logoUrl.startsWith("data:")}
+          sizes="256px"
+          unoptimized={settings.logoUrl.startsWith("data:") || settings.logoUrl.endsWith(".svg")}
           className="object-contain object-left"
         />
       </span>
@@ -60,7 +60,7 @@ export function SiteHeader() {
         scrolled ? "bg-bone/85 shadow-[0_1px_0_var(--line)] backdrop-blur-md" : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center gap-6 px-4 sm:px-8 lg:px-12">
         <Link href="/" className="-my-2 py-2 text-ink" aria-label="Home">
           <Wordmark />
         </Link>

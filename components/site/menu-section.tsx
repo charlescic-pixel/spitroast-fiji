@@ -86,7 +86,7 @@ export function MenuSection() {
       </div>
 
       {/* Sticky category + filter bar */}
-      <div className="sticky top-16 z-30 mt-10 border-y border-line bg-paper/95 backdrop-blur">
+      <div className="sticky top-20 z-30 mt-10 border-y border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-4 sm:px-8 lg:px-12">
           <div ref={tabsRef} className="no-scrollbar -mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 py-2.5">
             {groups.map((g) => (

@@ -7,17 +7,17 @@
 @custom-variant scrolly (@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference));
 
 /*
- * Sorrel visual system
- * Warm bone paper, ink type, one ember accent. Dish photography supplies the
- * colour; the interface stays quiet around it.
+ * Spitroast Fiji visual system
+ * Texas-style smokehouse: butcher-paper tan, charcoal type, one ember-red
+ * accent, and weathered corrugated steel for the dark sections.
  */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
-  --font-display: var(--font-fraunces);
-  --font-heading: var(--font-fraunces);
+  --font-display: var(--font-slab);
+  --font-heading: var(--font-slab);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-bone: var(--bone);
@@ -64,14 +64,14 @@
 }
 
 :root {
-  --bone: #f1ebe0;
-  --paper: #faf7f1;
-  --ink: #1d1c19;
-  --ink-soft: #5d584f;
-  --line: rgb(29 28 25 / 0.12);
-  --brand: #c4532d;
-  --moss: #26352a;
-  --moss-ink: #e9e4d6;
+  --bone: #e4d6bd;
+  --paper: #efe4cf;
+  --ink: #1e1713;
+  --ink-soft: #5e5146;
+  --line: rgb(30 23 19 / 0.16);
+  --brand: #b8401c;
+  --moss: #2b2a28;
+  --moss-ink: #e8dcc4;
 
   --background: var(--bone);
   --foreground: var(--ink);
@@ -80,18 +80,18 @@
   --popover: var(--paper);
   --popover-foreground: var(--ink);
   --primary: var(--ink);
-  --primary-foreground: #faf7f1;
-  --secondary: #e7dfd1;
+  --primary-foreground: #efe4cf;
+  --secondary: #d8c8ab;
   --secondary-foreground: var(--ink);
-  --muted: #e9e2d5;
+  --muted: #dccdb2;
   --muted-foreground: var(--ink-soft);
-  --accent: #e7dfd1;
+  --accent: #d8c8ab;
   --accent-foreground: var(--ink);
   --destructive: #b3321f;
-  --border: rgb(29 28 25 / 0.14);
-  --input: rgb(29 28 25 / 0.2);
-  --ring: rgb(29 28 25 / 0.45);
-  --radius: 0.75rem;
+  --border: rgb(30 23 19 / 0.2);
+  --input: rgb(30 23 19 / 0.28);
+  --ring: rgb(30 23 19 / 0.5);
+  --radius: 0.375rem;
 }
 
 @layer base {
@@ -101,7 +101,7 @@
   html {
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -119,12 +119,18 @@
 
 @layer components {
   .font-display {
-    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
-    font-variation-settings: "SOFT" 60, "WONK" 0;
-    font-optical-sizing: auto;
+    font-family: var(--font-slab), ui-serif, Georgia, serif;
+    letter-spacing: 0.005em;
   }
   .font-display-wonk {
-    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-style: normal;
+  }
+  /* Weathered corrugated steel: vertical ribs, rust streaks, worn edges. */
+  .corrugated {
+    background-color: var(--moss);
+    background-image:
+      linear-gradient(180deg, rgb(120 52 24 / 0.28), transparent 22%, transparent 70%, rgb(90 40 20 / 0.3)),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 3px, rgb(0 0 0 / 0.22) 3px 9px, rgb(255 255 255 / 0.03) 9px 14px, rgb(0 0 0 / 0.1) 14px 22px);
   }
   .eyebrow {
     @apply text-[0.6875rem] font-semibold tracking-[0.18em] uppercase;
