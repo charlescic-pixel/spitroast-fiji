@@ -33,6 +33,15 @@ export type Category = {
   position: number
 }
 
+/** An early-booking price for dishes ordered well ahead (shown as a column in the menu). */
+export type BookingPrice = {
+  /** Booking window, e.g. "30–59 days". */
+  days: string
+  /** Discount against the normal price, e.g. 5 for "save 5%". */
+  savePercent: number
+  priceCents: number
+}
+
 export type Dish = {
   id: string
   categoryId: string | null
@@ -41,6 +50,8 @@ export type Dish = {
   tagline: string
   description: string
   priceCents: number
+  /** Optional early-booking prices. Dishes that have them are shown in a table. */
+  bookingPrices?: BookingPrice[]
   /** Public URL or site-relative path. Square, top-down photos work best. */
   imageUrl: string | null
   imageAlt: string

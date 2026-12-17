@@ -162,11 +162,15 @@ export function MenuSection() {
               <h3 className="font-display text-3xl tracking-[-0.01em] lg:sticky lg:top-40">{g.name}</h3>
               {g.note ? <p className="mt-1 text-sm text-ink-soft lg:sticky lg:top-[12.75rem]">{g.note}</p> : null}
             </div>
-            <ul className="grid gap-x-10 xl:grid-cols-2">
-              {g.dishes.map((d) => (
-                <MenuRow key={d.id} dish={d} />
-              ))}
-            </ul>
+            {g.dishes.every((d) => d.bookingPrices?.length) ? (
+              <BookingTable dishes={g.dishes} />
+            ) : (
+              <ul className="grid gap-x-10 xl:grid-cols-2">
+                {g.dishes.map((d) => (
+                  <MenuRow key={d.id} dish={d} />
+                ))}
+              </ul>
+            )}
           </div>
         ))}
         <p className="pt-8 text-sm text-ink-soft">
@@ -175,6 +179,103 @@ export function MenuSection() {
         </p>
       </div>
     </section>
+  )
+}
+
+/** Dishes with early-booking prices, laid out like a price list: one column per booking window. */
+function BookingTable({ dishes }: { dishes: Dish[] }) {
+  const { settings } = useStore()
+  const { add, lines } = useCart()
+  const { openDish } = useDishDialog()
+  const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
+  const tiers = dishes[0].bookingPrices ?? []
+  const best = tiers.length - 1
+
+  return (
+    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <table className="w-full min-w-[40rem] border-collapse text-left">
+        <thead>
+          <tr className="border-b border-ink/30 align-bottom">
+            <th scope="col" className="pr-4 pb-3 text-xs font-semibold tracking-wider text-ink-soft uppercase">
+              Package
+            </th>
+            <th scope="col" className="px-3 pb-3 text-right text-xs font-semibold tracking-wider text-ink-soft uppercase">
+              0–29 days
+              <span className="block font-normal tracking-normal normal-case">Normal price</span>
+            </th>
+            {tiers.map((t, i) => (
+              <th
+                key={t.days}
+                scope="col"
+                className={cn(
+                  "px-3 pb-3 text-right text-xs font-semibold tracking-wider uppercase",
+                  i === best ? "text-brand" : "text-ink-soft",
+                )}
+              >
+                {t.days}
+                <span className="block font-semibold tracking-normal text-brand normal-case">
+                  Save {t.savePercent}%{i === best ? " · best value" : ""}
+                </span>
+              </th>
+            ))}
+            <th scope="col" className="w-12 pb-3">
+              <span className="sr-only">Add to order</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {dishes.map((d) => {
+            const inCart = lines.find((l) => l.dishId === d.id)?.quantity ?? 0
+            const canOrder = d.available && settings.orderingEnabled
+            return (
+              <tr key={d.id} className="border-b border-line align-middle last:border-b-0">
+                <th scope="row" className="py-4 pr-4 font-normal">
+                  <button type="button" onClick={() => openDish(d.id)} className="text-left" aria-label={`${d.name}. View details`}>
+                    <span className="block font-display text-xl leading-tight text-ink">{d.name}</span>
+                    {d.tagline ? <span className="mt-0.5 block text-sm text-ink-soft">{d.tagline}</span> : null}
+                  </button>
+                </th>
+                <td className="tabular px-3 py-4 text-right text-[0.9375rem] font-medium text-ink">{fmt(d.priceCents)}</td>
+                {(d.bookingPrices ?? []).map((t, i) => (
+                  <td
+                    key={t.days}
+                    className={cn(
+                      "tabular px-3 py-4 text-right text-[0.9375rem] font-medium",
+                      i === best ? "text-brand" : "text-ink",
+                    )}
+                  >
+                    {fmt(t.priceCents)}
+                  </td>
+                ))}
+                <td className="py-4 pl-2 text-right">
+                  {canOrder ? (
+                    <button
+                      type="button"
+                      onClick={() => add(d)}
+                      aria-label={`Add ${d.name} to order`}
+                      className={cn(
+                        "relative grid size-11 place-items-center rounded-full transition",
+                        inCart ? "bg-ink text-paper" : "text-ink ring-1 ring-ink/20 hover:bg-ink hover:text-paper",
+                      )}
+                    >
+                      <Plus className="size-5" />
+                      {inCart ? (
+                        <span className="tabular absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[0.6875rem] leading-5 font-semibold text-white">
+                          {inCart}
+                        </span>
+                      ) : null}
+                    </button>
+                  ) : null}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      <p className="mt-3 text-sm text-ink-soft">
+        Normal prices apply to bookings made less than 30 days ahead. Full payment is required to secure early-bird prices.
+      </p>
+    </div>
   )
 }
 
@@ -193,12 +294,14 @@ function MenuRow({ dish }: { dish: Dish }) {
         className="flex min-w-0 flex-1 gap-4 text-left sm:gap-5"
         aria-label={`${dish.name}. View details`}
       >
-        <DishImage
-          src={dish.imageUrl}
-          alt=""
-          sizes="96px"
-          className={cn("w-[4.75rem] shrink-0 sm:w-24", !dish.available && "opacity-50 grayscale")}
-        />
+        {dish.imageUrl ? (
+          <DishImage
+            src={dish.imageUrl}
+            alt=""
+            sizes="96px"
+            className={cn("w-[4.75rem] shrink-0 sm:w-24", !dish.available && "opacity-50 grayscale")}
+          />
+        ) : null}
         <span className="min-w-0 flex-1 pt-1">
           <span className="flex items-baseline gap-3">
             <span className="font-display text-xl leading-tight text-ink">{dish.name}</span>
@@ -206,7 +309,9 @@ function MenuRow({ dish }: { dish: Dish }) {
               {formatPrice(dish.priceCents, settings.currency, settings.locale)}
             </span>
           </span>
-          <span className="mt-1 line-clamp-2 block text-[0.9375rem] leading-snug text-ink-soft">{dish.tagline || dish.description}</span>
+          {dish.tagline ? (
+            <span className="mt-1 line-clamp-2 block text-[0.9375rem] leading-snug text-ink-soft">{dish.tagline}</span>
+          ) : null}
           <span className="mt-2 flex flex-wrap items-center gap-1.5">
             {!dish.available ? (
               <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">Sold out</span>

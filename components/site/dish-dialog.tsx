@@ -51,7 +51,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
             {dish.name}
           </DialogTitle>
           <p className="tabular mt-2 text-lg font-medium text-ink">{fmt(dish.priceCents)}</p>
-          <DialogDescription className="mt-4 text-[0.9875rem] leading-relaxed text-ink-soft">
+          <DialogDescription className="mt-4 text-[0.9875rem] leading-relaxed whitespace-pre-line text-ink-soft">
             {dish.description || dish.tagline}
           </DialogDescription>
 
