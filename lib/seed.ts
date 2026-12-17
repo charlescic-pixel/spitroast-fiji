@@ -41,9 +41,9 @@ export const seedSettings: Settings = {
   heroTitle: "Low, slow and cooked over real fire.",
   heroIntro:
     "Smoky spit-roast meats carved to order, with hearty sides on the plate. Eat in, take it away, or order a tray for the whole crew.",
-  storyTitle: "Fire, smoke and patience.",
+  storyTitle: "It started with one small fire.",
   storyBody:
-    "Spitroast Fiji is all about meat done the old way: seasoned simply, turned over the fire for hours and carved when you order.\n\nNo shortcuts and no rush. When the day's roast is gone, it is gone.",
+    "It began the way good things do: quietly, at home, with two people and a dream. In Lami Town, Suva, a husband and wife opened their own door to the world.\n\nA decade in the food industry had taught them the craft, but it was always someone else's table. So they stepped out on their own, and gave their little flame a name: Spitroast Fiji.\n\nFamily owned, family run, and still true to where it began. Pork turned slowly over the fire, until the skin crackles and the meat falls tender.",
   instagramUrl: "https://www.facebook.com/spitroastfiji/",
   brandAccent: "#b8401c",
 }
