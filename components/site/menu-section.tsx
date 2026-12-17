@@ -7,28 +7,24 @@ import { useCart } from "@/components/providers/cart-provider"
 import { useDishDialog } from "@/components/providers/dish-dialog-provider"
 import { formatPrice } from "@/lib/money"
 import { DIETARY_LABELS } from "@/lib/labels"
-import { DIETARY_TAGS, type DietaryTag, type Dish } from "@/lib/types"
+import type { Dish } from "@/lib/types"
 import { DishImage } from "./dish-image"
 import { cn } from "@/lib/utils"
 
 export function MenuSection() {
   const { categories, dishes, settings } = useStore()
-  const [filter, setFilter] = useState<DietaryTag | null>(null)
   const [active, setActive] = useState<string | null>(null)
   const tabsRef = useRef<HTMLDivElement>(null)
 
   const groups = useMemo(() => {
-    const visible = filter ? dishes.filter((d) => d.dietary.includes(filter)) : dishes
     const out = categories
-      .map((c) => ({ id: c.id, name: c.name, note: c.note, dishes: visible.filter((d) => d.categoryId === c.id) }))
+      .map((c) => ({ id: c.id, name: c.name, note: c.note, dishes: dishes.filter((d) => d.categoryId === c.id) }))
       .filter((g) => g.dishes.length)
     const known = new Set(categories.map((c) => c.id))
-    const loose = visible.filter((d) => !d.categoryId || !known.has(d.categoryId))
+    const loose = dishes.filter((d) => !d.categoryId || !known.has(d.categoryId))
     if (loose.length) out.push({ id: "other", name: "More", note: "", dishes: loose })
     return out
-  }, [categories, dishes, filter])
-
-  const usedTags = useMemo(() => DIETARY_TAGS.filter((t) => dishes.some((d) => d.dietary.includes(t))), [dishes])
+  }, [categories, dishes])
 
   // Highlight the category currently on screen: the last section whose top has
   // reached the spot where a tapped tab lands it (the page's scroll-padding plus
@@ -85,7 +81,7 @@ export function MenuSection() {
         </div>
       </div>
 
-      {/* Sticky category + filter bar */}
+      {/* Sticky category bar */}
       <div className="sticky top-20 z-30 mt-10 border-y border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] items-center gap-4 px-4 sm:px-8 lg:px-12">
           <div ref={tabsRef} className="no-scrollbar -mx-1 flex min-w-0 flex-1 gap-1 overflow-x-auto px-1 py-2.5">
@@ -104,54 +100,10 @@ export function MenuSection() {
               </a>
             ))}
           </div>
-          {usedTags.length ? (
-            <div className="hidden shrink-0 items-center gap-1 md:flex" role="group" aria-label="Filter by diet">
-              {usedTags.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  aria-pressed={filter === t}
-                  onClick={() => setFilter((f) => (f === t ? null : t))}
-                  className={cn(
-                    "relative rounded-full px-3 py-1.5 text-[0.8125rem] font-medium ring-1 transition pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
-                    filter === t ? "bg-moss text-moss-ink ring-moss" : "text-ink-soft ring-ink/15 hover:text-ink",
-                  )}
-                >
-                  {DIETARY_LABELS[t].label}
-                </button>
-              ))}
-            </div>
-          ) : null}
         </div>
-        {usedTags.length ? (
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-line px-4 py-2 md:hidden" role="group" aria-label="Filter by diet">
-            {usedTags.map((t) => (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={filter === t}
-                onClick={() => setFilter((f) => (f === t ? null : t))}
-                className={cn(
-                  "relative shrink-0 rounded-full px-3 py-1.5 text-[0.8125rem] font-medium ring-1 transition pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
-                  filter === t ? "bg-moss text-moss-ink ring-moss" : "text-ink-soft ring-ink/15",
-                )}
-              >
-                {DIETARY_LABELS[t].label}
-              </button>
-            ))}
-          </div>
-        ) : null}
       </div>
 
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        {groups.length === 0 ? (
-          <div className="py-24 text-center">
-            <p className="font-display text-2xl">Nothing matches that filter today.</p>
-            <button type="button" onClick={() => setFilter(null)} className="mt-4 text-sm font-medium underline underline-offset-4">
-              Show the whole menu
-            </button>
-          </div>
-        ) : null}
         {groups.map((g) => (
           <div
             key={g.id}
