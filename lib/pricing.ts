@@ -1,6 +1,24 @@
 import { MAX_QUANTITY } from "./checkout-schema"
 import type { Dish, Fulfillment, OrderItem, Settings } from "./types"
 
+/**
+ * The price of one dish for a chosen early-booking window. No window means the
+ * normal price. Returns null when the dish has no such window.
+ */
+export function unitPriceFor(
+  dish: Pick<Dish, "priceCents" | "bookingPrices">,
+  tier?: string,
+): { priceCents: number; savePercent: number } | null {
+  if (!tier) return { priceCents: dish.priceCents, savePercent: 0 }
+  const t = dish.bookingPrices?.find((b) => b.days === tier)
+  return t ? { priceCents: t.priceCents, savePercent: t.savePercent } : null
+}
+
+/** How a dish is named on orders and in the cart, including the booking window if there is one. */
+export function lineName(name: string, tier?: string): string {
+  return tier ? `${name} (book ${tier} ahead)` : name
+}
+
 export type PricedOrder = {
   ok: true
   items: OrderItem[]
@@ -21,12 +39,12 @@ export type PricingError = {
  * real orders and by the browser for the demo, so both behave identically.
  */
 export function priceOrder(
-  catalog: Pick<Dish, "id" | "name" | "priceCents" | "available">[],
+  catalog: Pick<Dish, "id" | "name" | "priceCents" | "available" | "bookingPrices">[],
   settings: Pick<
     Settings,
     "orderingEnabled" | "pickupEnabled" | "deliveryEnabled" | "deliveryFeeCents" | "deliveryMinimumCents"
   >,
-  lines: { dishId: string; quantity: number }[],
+  lines: { dishId: string; quantity: number; tier?: string }[],
   fulfillment: Fulfillment,
 ): PricedOrder | PricingError {
   if (!settings.orderingEnabled) {
@@ -40,12 +58,14 @@ export function priceOrder(
   }
 
   // Merge duplicate lines so a client can't sneak past per-line quantity limits.
-  const merged = new Map<string, number>()
+  const merged = new Map<string, { dishId: string; tier?: string; quantity: number }>()
   for (const line of lines) {
     if (!Number.isInteger(line.quantity) || line.quantity < 1) {
       return { ok: false, code: "quantity", message: "Each item needs a quantity of at least one." }
     }
-    merged.set(line.dishId, (merged.get(line.dishId) ?? 0) + line.quantity)
+    const key = `${line.dishId}|${line.tier ?? ""}`
+    const prev = merged.get(key)
+    merged.set(key, { dishId: line.dishId, tier: line.tier, quantity: (prev?.quantity ?? 0) + line.quantity })
   }
   if (merged.size === 0) return { ok: false, code: "empty", message: "Your order is empty." }
 
@@ -54,7 +74,7 @@ export function priceOrder(
   const unavailable: string[] = []
   const items: OrderItem[] = []
 
-  for (const [dishId, quantity] of merged) {
+  for (const { dishId, tier, quantity } of merged.values()) {
     const dish = byId.get(dishId)
     if (!dish) {
       unknown.push(dishId)
@@ -62,6 +82,11 @@ export function priceOrder(
     }
     if (!dish.available) {
       unavailable.push(dishId)
+      continue
+    }
+    const unit = unitPriceFor(dish, tier)
+    if (!unit) {
+      unknown.push(dishId)
       continue
     }
     if (quantity > MAX_QUANTITY) {
@@ -74,10 +99,10 @@ export function priceOrder(
     }
     items.push({
       dishId,
-      name: dish.name,
-      unitPriceCents: dish.priceCents,
+      name: lineName(dish.name, tier),
+      unitPriceCents: unit.priceCents,
       quantity,
-      lineTotalCents: dish.priceCents * quantity,
+      lineTotalCents: unit.priceCents * quantity,
     })
   }
 

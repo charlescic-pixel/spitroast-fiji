@@ -8,6 +8,8 @@ const trimmed = (max: number) => z.string().trim().max(max)
 export const cartLineSchema = z.object({
   dishId: z.string().min(1).max(64),
   quantity: z.number().int().min(1).max(MAX_QUANTITY),
+  /** Early-booking window the customer picked (e.g. "60–89 days"). Left out for the normal price. */
+  tier: z.string().trim().min(1).max(32).optional(),
 })
 
 /**

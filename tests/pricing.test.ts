@@ -46,4 +46,46 @@ describe("priceOrder", () => {
     expect(priceOrder(catalog, { ...settings, orderingEnabled: false }, [{ dishId: "a", quantity: 1 }], "pickup")).toMatchObject({ ok: false, code: "ordering_off" })
     expect(priceOrder(catalog, { ...settings, deliveryEnabled: false }, [{ dishId: "a", quantity: 1 }], "delivery")).toMatchObject({ ok: false, code: "fulfillment" })
   })
+
+  describe("early-booking windows", () => {
+    const pig = {
+      id: "pig",
+      name: "Regular pig roast",
+      priceCents: 125000,
+      available: true,
+      bookingPrices: [
+        { days: "30–59 days", savePercent: 5, priceCents: 118500 },
+        { days: "90 days", savePercent: 15, priceCents: 106000 },
+      ],
+    }
+    const pigCatalog = [...catalog, pig]
+
+    it("uses the price of the booking window the customer chose", () => {
+      const r = priceOrder(pigCatalog, settings, [{ dishId: "pig", quantity: 1, tier: "90 days" }], "pickup")
+      expect(r.ok && r.totalCents).toBe(106000)
+      expect(r.ok && r.items[0].name).toBe("Regular pig roast (book 90 days ahead)")
+    })
+
+    it("keeps different windows of the same dish on separate lines", () => {
+      const r = priceOrder(
+        pigCatalog,
+        settings,
+        [{ dishId: "pig", quantity: 1 }, { dishId: "pig", quantity: 2, tier: "30–59 days" }],
+        "pickup",
+      )
+      expect(r.ok && r.items).toHaveLength(2)
+      expect(r.ok && r.totalCents).toBe(125000 + 2 * 118500)
+    })
+
+    it("rejects a booking window the dish does not have", () => {
+      expect(priceOrder(pigCatalog, settings, [{ dishId: "pig", quantity: 1, tier: "1 day" }], "pickup")).toMatchObject({
+        ok: false,
+        code: "unknown_dish",
+      })
+      expect(priceOrder(pigCatalog, settings, [{ dishId: "a", quantity: 1, tier: "90 days" }], "pickup")).toMatchObject({
+        ok: false,
+        code: "unknown_dish",
+      })
+    })
+  })
 })

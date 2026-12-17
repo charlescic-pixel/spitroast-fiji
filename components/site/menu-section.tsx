@@ -185,7 +185,7 @@ export function MenuSection() {
 /** Dishes with early-booking prices, laid out like a price list: one column per booking window. */
 function BookingTable({ dishes }: { dishes: Dish[] }) {
   const { settings } = useStore()
-  const { add, lines } = useCart()
+  const { lines } = useCart()
   const { openDish } = useDishDialog()
   const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
   const tiers = dishes[0].bookingPrices ?? []
@@ -225,7 +225,7 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
         </thead>
         <tbody>
           {dishes.map((d) => {
-            const inCart = lines.find((l) => l.dishId === d.id)?.quantity ?? 0
+            const inCart = lines.filter((l) => l.dishId === d.id).reduce((n, l) => n + l.quantity, 0)
             const canOrder = d.available && settings.orderingEnabled
             return (
               <tr key={d.id} className="border-b border-line align-middle last:border-b-0">
@@ -251,8 +251,8 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
                   {canOrder ? (
                     <button
                       type="button"
-                      onClick={() => add(d)}
-                      aria-label={`Add ${d.name} to order`}
+                      onClick={() => openDish(d.id)}
+                      aria-label={`Choose booking window and add ${d.name} to order`}
                       className={cn(
                         "relative grid size-11 place-items-center rounded-full transition",
                         inCart ? "bg-ink text-paper" : "text-ink ring-1 ring-ink/20 hover:bg-ink hover:text-paper",

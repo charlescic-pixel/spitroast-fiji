@@ -121,7 +121,7 @@ export function CheckoutView() {
       ...form,
       requestedTime,
       fulfillment,
-      items: validLines.map((l) => ({ dishId: l.dishId, quantity: l.quantity })),
+      items: validLines.map((l) => ({ dishId: l.dishId, quantity: l.quantity, ...(l.tier ? { tier: l.tier } : {}) })),
       startedAt: startedAt.current,
       idempotencyKey: checkoutKey.current || undefined,
       expectedTotalCents: total,
@@ -243,8 +243,8 @@ export function CheckoutView() {
           ) : null}
 
           <ul className="mt-8 border-t border-line">
-            {c.items.map((i) => (
-              <li key={i.dishId} className="flex justify-between gap-4 border-b border-line py-3 text-[0.9375rem]">
+            {c.items.map((i, n) => (
+              <li key={`${i.dishId}-${n}`} className="flex justify-between gap-4 border-b border-line py-3 text-[0.9375rem]">
                 <span>
                   <span className="tabular text-ink-soft">{i.quantity}×</span> {i.name}
                 </span>
@@ -482,17 +482,17 @@ export function CheckoutView() {
             <h2 className="font-display text-2xl">Your order</h2>
             <ul className="mt-4">
               {cart.lines.map((l) => (
-                <li key={l.dishId} className="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
+                <li key={l.key} className="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
                   <DishImage src={l.dish?.imageUrl ?? null} alt="" sizes="44px" className="w-11 shrink-0" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[0.9375rem] font-medium">{l.dish?.name ?? "Removed dish"}</p>
+                    <p className="truncate text-[0.9375rem] font-medium">{l.label}</p>
                     {l.problem ? (
                       <p className="text-xs font-medium text-brand">{l.problem === "removed" ? "No longer on the menu" : "Sold out"}</p>
                     ) : (
                       <p className="tabular text-sm text-ink-soft">× {l.quantity}</p>
                     )}
                   </div>
-                  {!l.problem && l.dish ? <span className="tabular text-sm">{fmt(l.dish.priceCents * l.quantity)}</span> : null}
+                  {!l.problem && l.dish ? <span className="tabular text-sm">{fmt(l.unitPriceCents * l.quantity)}</span> : null}
                 </li>
               ))}
             </ul>

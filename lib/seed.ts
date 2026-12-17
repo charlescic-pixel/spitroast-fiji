@@ -65,7 +65,7 @@ export const seedDishes: Dish[] = [
     name: "Suckling pig roast",
     tagline: "19kg · feeds about 20",
     description:
-      "We provide the pork and the roasting: a whole 19kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 20 people.\n\n0–29 days: normal price ($990)\n30–59 days: save 5% ($940)\n60–89 days: save 10% ($890)\n90 days: save 15% ($840, best value)\n\nFull payment is required to secure early-bird prices.",
+      "We provide the pork and the roasting: a whole 19kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 20 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 99000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 94000 },
@@ -89,7 +89,7 @@ export const seedDishes: Dish[] = [
     name: "Regular pig roast",
     tagline: "25kg · feeds about 30",
     description:
-      "We provide the pork and the roasting: a whole 25kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 30 people.\n\n0–29 days: normal price ($1,250)\n30–59 days: save 5% ($1,185)\n60–89 days: save 10% ($1,125)\n90 days: save 15% ($1,060, best value)\n\nFull payment is required to secure early-bird prices.",
+      "We provide the pork and the roasting: a whole 25kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 30 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 125000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 118500 },
@@ -113,7 +113,7 @@ export const seedDishes: Dish[] = [
     name: "Medium pig roast",
     tagline: "38kg · feeds about 55",
     description:
-      "We provide the pork and the roasting: a whole 38kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 55 people.\n\n0–29 days: normal price ($1,550)\n30–59 days: save 5% ($1,470)\n60–89 days: save 10% ($1,395)\n90 days: save 15% ($1,315, best value)\n\nFull payment is required to secure early-bird prices.",
+      "We provide the pork and the roasting: a whole 38kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 55 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 155000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 147000 },
@@ -137,7 +137,7 @@ export const seedDishes: Dish[] = [
     name: "Magiti pig roast",
     tagline: "55kg · feeds about 85",
     description:
-      "We provide the pork and the roasting: a whole 55kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 85 people.\n\n0–29 days: normal price ($1,950)\n30–59 days: save 5% ($1,850)\n60–89 days: save 10% ($1,755)\n90 days: save 15% ($1,655, best value)\n\nFull payment is required to secure early-bird prices.",
+      "We provide the pork and the roasting: a whole 55kg pig turned over the fire until the skin is crisp and the meat is tender. Feeds about 85 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 195000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 185000 },
@@ -161,7 +161,7 @@ export const seedDishes: Dish[] = [
     name: "Suckling pig, roasting only",
     tagline: "19kg · feeds about 20",
     description:
-      "You supply the pork and we do the roasting, whole over the fire. Sized for a 19kg pig, feeds about 20 people.\n\n0–29 days: normal price ($400)\n30–59 days: save 5% ($380)\n60–89 days: save 10% ($360)\n90 days: save 15% ($340, best value)\n\nFull payment is required to secure early-bird prices.",
+      "You supply the pork and we do the roasting, whole over the fire. Sized for a 19kg pig, feeds about 20 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 40000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 38000 },
@@ -185,7 +185,7 @@ export const seedDishes: Dish[] = [
     name: "Regular pig, roasting only",
     tagline: "25kg · feeds about 30",
     description:
-      "You supply the pork and we do the roasting, whole over the fire. Sized for a 25kg pig, feeds about 30 people.\n\n0–29 days: normal price ($450)\n30–59 days: save 5% ($430)\n60–89 days: save 10% ($405)\n90 days: save 15% ($380, best value)\n\nFull payment is required to secure early-bird prices.",
+      "You supply the pork and we do the roasting, whole over the fire. Sized for a 25kg pig, feeds about 30 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 45000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 43000 },
@@ -209,7 +209,7 @@ export const seedDishes: Dish[] = [
     name: "Medium pig, roasting only",
     tagline: "38kg · feeds about 55",
     description:
-      "You supply the pork and we do the roasting, whole over the fire. Sized for a 38kg pig, feeds about 55 people.\n\n0–29 days: normal price ($550)\n30–59 days: save 5% ($525)\n60–89 days: save 10% ($495)\n90 days: save 15% ($470, best value)\n\nFull payment is required to secure early-bird prices.",
+      "You supply the pork and we do the roasting, whole over the fire. Sized for a 38kg pig, feeds about 55 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 55000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 52500 },
@@ -233,7 +233,7 @@ export const seedDishes: Dish[] = [
     name: "Magiti pig, roasting only",
     tagline: "55kg · feeds about 85",
     description:
-      "You supply the pork and we do the roasting, whole over the fire. Sized for a 55kg pig, feeds about 85 people.\n\n0–29 days: normal price ($650)\n30–59 days: save 5% ($620)\n60–89 days: save 10% ($585)\n90 days: save 15% ($550, best value)\n\nFull payment is required to secure early-bird prices.",
+      "You supply the pork and we do the roasting, whole over the fire. Sized for a 55kg pig, feeds about 85 people.\n\nFull payment is required to secure early-bird prices.",
     priceCents: 65000,
     bookingPrices: [
       { days: "30–59 days", savePercent: 5, priceCents: 62000 },

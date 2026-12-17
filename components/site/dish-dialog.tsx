@@ -6,6 +6,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { useStore } from "@/components/providers/store-provider"
 import { useCart } from "@/components/providers/cart-provider"
 import { formatPrice } from "@/lib/money"
+import { unitPriceFor } from "@/lib/pricing"
+import { cn } from "@/lib/utils"
 import { ALLERGEN_LABELS, DIETARY_LABELS } from "@/lib/labels"
 import { MAX_QUANTITY } from "@/lib/checkout-schema"
 import type { Dish } from "@/lib/types"
@@ -33,6 +35,9 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
   const { settings, categories } = useStore()
   const { add } = useCart()
   const [qty, setQty] = useState(1)
+  // Early-booking window for dishes that have them; undefined means the normal price.
+  const [tier, setTier] = useState<string | undefined>(undefined)
+  const unitCents = unitPriceFor(dish, tier)?.priceCents ?? dish.priceCents
   const category = categories.find((c) => c.id === dish.categoryId)
   const canOrder = dish.available && settings.orderingEnabled
   const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
@@ -50,7 +55,7 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
           <DialogTitle className="mt-2 font-display text-[2.1rem] leading-[1.02] font-[420] tracking-[-0.015em] text-ink">
             {dish.name}
           </DialogTitle>
-          <p className="tabular mt-2 text-lg font-medium text-ink">{fmt(dish.priceCents)}</p>
+          <p className="tabular mt-2 text-lg font-medium text-ink">{fmt(unitCents)}</p>
           <DialogDescription className="mt-4 text-[0.9875rem] leading-relaxed whitespace-pre-line text-ink-soft">
             {dish.description || dish.tagline}
           </DialogDescription>
@@ -81,6 +86,44 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
             </p>
           </div>
 
+          {dish.bookingPrices?.length ? (
+            <fieldset className="mt-6">
+              <legend className="eyebrow text-ink-soft">When is your booking?</legend>
+              <div className="mt-2 grid gap-2">
+                {[
+                  { value: undefined, title: "0–29 days ahead", note: "Normal price", priceCents: dish.priceCents },
+                  ...dish.bookingPrices.map((t) => ({
+                    value: t.days as string | undefined,
+                    title: `${t.days} ahead`,
+                    note: `Save ${t.savePercent}%`,
+                    priceCents: t.priceCents,
+                  })),
+                ].map((o) => (
+                  <label
+                    key={o.title}
+                    className={cn(
+                      "flex cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 ring-1 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ink",
+                      tier === o.value ? "bg-ink/5 ring-2 ring-ink" : "ring-ink/15 hover:bg-ink/5",
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="booking-window"
+                      checked={tier === o.value}
+                      onChange={() => setTier(o.value)}
+                      className="size-4 accent-[var(--ink)]"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[0.9375rem] font-medium text-ink">{o.title}</span>
+                      <span className={cn("block text-sm", o.value ? "font-semibold text-brand" : "text-ink-soft")}>{o.note}</span>
+                    </span>
+                    <span className="tabular text-[0.9375rem] font-medium text-ink">{fmt(o.priceCents)}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
           <div className="mt-8 flex items-center gap-3 border-t border-line pt-6 md:mt-auto">
             {canOrder ? (
               <>
@@ -110,13 +153,13 @@ function DishDialogBody({ dish, onDone }: { dish: Dish; onDone: () => void }) {
                 <button
                   type="button"
                   onClick={() => {
-                    add(dish, qty)
+                    add(dish, qty, tier)
                     onDone()
                   }}
                   className="tabular inline-flex h-12 flex-1 items-center justify-between gap-3 rounded-full bg-ink px-6 text-[0.9375rem] font-medium text-paper transition hover:bg-ink/85"
                 >
                   <span>Add to order</span>
-                  <span>{fmt(dish.priceCents * qty)}</span>
+                  <span>{fmt(unitCents * qty)}</span>
                 </button>
               </>
             ) : (
