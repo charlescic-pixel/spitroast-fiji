@@ -55,9 +55,6 @@ export const seedCategories: Category[] = [
   { id: "cat-drinks", name: "Drinks", note: "Cold and simple", position: 3 },
 ]
 
-/** Hand-drawn illustrations for dishes that do not have a photo yet. */
-const art = (name: string) => `/images/dishes/${name}.svg`
-
 export const seedDishes: Dish[] = [
   {
     id: "dish-pig-suckling",
@@ -259,11 +256,11 @@ export const seedDishes: Dish[] = [
     description:
       "Shredded cabbage and carrot in a tangy dressing to cut through the rich meat.",
     priceCents: 500,
-    imageUrl: art("smoky-coleslaw"),
-    imageAlt: "Illustration of a bowl of coleslaw with shredded cabbage and carrot",
+    imageUrl: null,
+    imageAlt: "",
     ingredients: ["Cabbage", "Carrot", "Mayonnaise", "Vinegar"],
     allergens: ["eggs", "mustard"],
-    dietary: ["vegetarian", "gluten-free"],
+    dietary: [],
     accent: "#c9dd9d",
     available: true,
     featured: false,
@@ -278,11 +275,11 @@ export const seedDishes: Dish[] = [
     description:
       "Thick-cut cassava fried until golden and crisp, salted while hot.",
     priceCents: 600,
-    imageUrl: art("cassava-chips"),
-    imageAlt: "Illustration of golden cassava chips in a paper tray with a lime wedge",
+    imageUrl: null,
+    imageAlt: "",
     ingredients: ["Cassava", "Sea salt"],
     allergens: [],
-    dietary: ["vegan", "gluten-free", "dairy-free"],
+    dietary: [],
     accent: "#f0d9a0",
     available: true,
     featured: false,
@@ -297,11 +294,11 @@ export const seedDishes: Dish[] = [
     description:
       "Potatoes roasted until crisp and golden, finished with the drippings from the spit.",
     priceCents: 600,
-    imageUrl: art("roast-potatoes"),
-    imageAlt: "Illustration of crisp roast potatoes with rosemary on a plate",
+    imageUrl: null,
+    imageAlt: "",
     ingredients: ["Potato", "Garlic", "Rosemary", "Pan juices"],
     allergens: [],
-    dietary: ["gluten-free", "dairy-free"],
+    dietary: [],
     accent: "#ecd08a",
     available: true,
     featured: false,
@@ -316,11 +313,11 @@ export const seedDishes: Dish[] = [
     description:
       "Crisp lettuce, tomato, cucumber and onion with a light dressing.",
     priceCents: 600,
-    imageUrl: art("garden-salad"),
-    imageAlt: "Illustration of a garden salad with lettuce, tomato, cucumber and onion",
+    imageUrl: null,
+    imageAlt: "",
     ingredients: ["Lettuce", "Tomato", "Cucumber", "Onion"],
     allergens: [],
-    dietary: ["vegan", "gluten-free", "dairy-free"],
+    dietary: [],
     accent: "#b9d98c",
     available: true,
     featured: false,
@@ -335,11 +332,11 @@ export const seedDishes: Dish[] = [
     description:
       "A cold can of your choice.",
     priceCents: 300,
-    imageUrl: art("soft-drink"),
-    imageAlt: "Illustration of three cold cans of soft drink seen from above",
+    imageUrl: null,
+    imageAlt: "",
     ingredients: [],
     allergens: [],
-    dietary: ["vegan", "gluten-free", "dairy-free"],
+    dietary: [],
     accent: "#e9a8a0",
     available: true,
     featured: false,
@@ -354,11 +351,11 @@ export const seedDishes: Dish[] = [
     description:
       "Cold coconut water, straight from the coconut.",
     priceCents: 500,
-    imageUrl: art("coconut-water"),
-    imageAlt: "Illustration of a fresh green coconut with a red straw",
+    imageUrl: null,
+    imageAlt: "",
     ingredients: ["Coconut water"],
     allergens: [],
-    dietary: ["vegan", "gluten-free", "dairy-free"],
+    dietary: [],
     accent: "#cfe3d0",
     available: true,
     featured: false,
