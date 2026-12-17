@@ -11,7 +11,6 @@ import { OpenStatus } from "./open-status"
 import { cn } from "@/lib/utils"
 
 const LINKS = [
-  { href: "/#plates", label: "Tonight" },
   { href: "/#menu", label: "Menu" },
   { href: "/#story", label: "Story" },
   { href: "/#visit", label: "Visit" },

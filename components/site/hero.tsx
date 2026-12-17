@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { useStore } from "@/components/providers/store-provider"
 import { useDishDialog } from "@/components/providers/dish-dialog-provider"
 import { formatPrice } from "@/lib/money"
@@ -39,13 +39,6 @@ export function Hero() {
             >
               {settings.orderingEnabled ? "Start an order" : "See the menu"}
               <ArrowUpRight className="size-4" />
-            </a>
-            <a
-              href="#plates"
-              className="inline-flex h-12 items-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium text-ink ring-1 ring-ink/20 transition hover:bg-ink/5"
-            >
-              Tonight&apos;s plates
-              <ArrowDown className="size-4" />
             </a>
           </div>
 
