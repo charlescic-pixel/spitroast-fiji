@@ -75,8 +75,8 @@ export function HeroSlideshow() {
   const extraIds = new Set(categories.filter((c) => /side|drink/i.test(c.name)).map((c) => c.id))
   const menu = dishes.filter((d) => d.available && !(d.categoryId && extraIds.has(d.categoryId)))
   let ringText = ""
-  for (let k = 0; k < menu.length && ringText.length < 138; k++) {
-    ringText += `${menu[(index + k) % menu.length].name.toUpperCase()}\u00A0\u00A0\u00A0·\u00A0\u00A0\u00A0`
+  for (let k = 0; k < menu.length && ringText.length < 112; k++) {
+    ringText += `${menu[(index + k) % menu.length].name.toUpperCase()}\u00A0·\u00A0`
   }
 
   return (
