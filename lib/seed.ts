@@ -15,7 +15,7 @@ export const seedSettings: Settings = {
   // TODO: replace the email placeholder with the real one.
   phone: "+679 918 5157",
   email: "hello@example.com",
-  addressLine: "Spitroast Shack, Tikaram Park",
+  addressLine: "Spitroast Shack",
   city: "Lami, Fiji",
   postcode: "",
   mapUrl: "https://www.facebook.com/spitroastfiji/",
