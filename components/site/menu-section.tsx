@@ -142,90 +142,139 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
   const tiers = dishes[0].bookingPrices ?? []
   const best = tiers.length - 1
 
+  // A slider line above the table that always shows when the table is wider than the screen,
+  // because phones hide their own scroll bars until you scroll.
+  const scroller = useRef<HTMLDivElement>(null)
+  const [slide, setSlide] = useState({ max: 0, pos: 0 })
+  useEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const update = () => setSlide({ max: Math.max(0, el.scrollWidth - el.clientWidth), pos: el.scrollLeft })
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    if (el.firstElementChild) observer.observe(el.firstElementChild)
+    el.addEventListener("scroll", update, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener("scroll", update)
+    }
+  }, [])
+
   return (
-    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <table className="w-full min-w-[54rem] table-fixed border-collapse text-left">
-        <thead>
-          <tr className="border-b border-ink/30 align-top">
-            <th scope="col" className="pr-4 pb-3 text-xs font-semibold tracking-wider text-ink-soft uppercase">
-              Package
-            </th>
-            <th scope="col" className="w-40 px-5 pb-3 text-right text-xs font-semibold tracking-wider text-ink-soft uppercase">
-              0–29 days
-              <span className="block font-normal tracking-normal normal-case">Normal price</span>
-            </th>
-            {tiers.map((t, i) => (
-              <th
-                key={t.days}
-                scope="col"
-                className={cn(
-                  "w-40 px-5 pb-3 text-right text-xs font-semibold tracking-wider uppercase",
-                  i === best ? "text-brand" : "text-ink-soft",
-                )}
-              >
-                {t.days}
-                <span className="block font-semibold tracking-normal text-brand normal-case">
-                  Save {t.savePercent}%
-                </span>
-                {i === best ? <span className="block font-normal tracking-normal text-brand normal-case">Best value</span> : null}
+    <div>
+      {slide.max > 1 ? (
+        <div className="mb-1">
+          <input
+            type="range"
+            className="scroll-slider"
+            min={0}
+            max={Math.round(slide.max)}
+            step={1}
+            value={Math.round(slide.pos)}
+            onChange={(e) => scroller.current?.scrollTo({ left: Number(e.target.value) })}
+            aria-label="Slide to see all the booking prices"
+          />
+          <p className="text-center text-xs text-ink-soft">Slide to see all prices</p>
+        </div>
+      ) : null}
+      <div ref={scroller} className="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        <table className="w-full min-w-[54rem] table-fixed border-collapse text-left">
+          <thead>
+            <tr className="border-b border-ink/30 align-top">
+              <th scope="col" className="pr-4 pb-3 text-xs font-semibold tracking-wider text-ink-soft uppercase">
+                Package
               </th>
-            ))}
-            <th scope="col" className="w-20 pb-3">
-              <span className="sr-only">Add to order</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {dishes.map((d) => {
-            const inCart = lines.filter((l) => l.dishId === d.id).reduce((n, l) => n + l.quantity, 0)
-            const canOrder = d.available && settings.orderingEnabled
-            return (
-              <tr key={d.id} className="border-b border-line align-middle last:border-b-0">
-                <th scope="row" className="py-4 pr-4 font-normal">
-                  <button type="button" onClick={() => openDish(d.id)} className="text-left" aria-label={`${d.name}. View details`}>
-                    <span className="block font-display text-xl leading-tight text-ink">{d.name}</span>
-                    {d.tagline ? <span className="mt-0.5 block text-sm text-ink-soft">{d.tagline}</span> : null}
-                  </button>
+              <th
+                scope="col"
+                className="w-40 px-5 pb-3 text-right text-xs font-semibold tracking-wider text-ink-soft uppercase"
+              >
+                0–29 days
+                <span className="block font-normal tracking-normal normal-case">Normal price</span>
+              </th>
+              {tiers.map((t, i) => (
+                <th
+                  key={t.days}
+                  scope="col"
+                  className={cn(
+                    "w-40 px-5 pb-3 text-right text-xs font-semibold tracking-wider uppercase",
+                    i === best ? "text-brand" : "text-ink-soft",
+                  )}
+                >
+                  {t.days}
+                  <span className="block font-semibold tracking-normal text-brand normal-case">
+                    Save {t.savePercent}%
+                  </span>
+                  {i === best ? (
+                    <span className="block font-normal tracking-normal text-brand normal-case">Best value</span>
+                  ) : null}
                 </th>
-                <td className="tabular px-5 py-4 text-right text-[0.9375rem] font-medium text-ink">{fmt(d.priceCents)}</td>
-                {(d.bookingPrices ?? []).map((t, i) => (
-                  <td
-                    key={t.days}
-                    className={cn(
-                      "tabular px-5 py-4 text-right text-[0.9375rem] font-medium",
-                      i === best ? "text-brand" : "text-ink",
-                    )}
-                  >
-                    {fmt(t.priceCents)}
-                  </td>
-                ))}
-                <td className="py-4 pr-1.5 pl-2 text-right">
-                  {canOrder ? (
+              ))}
+              <th scope="col" className="w-20 pb-3">
+                <span className="sr-only">Add to order</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {dishes.map((d) => {
+              const inCart = lines.filter((l) => l.dishId === d.id).reduce((n, l) => n + l.quantity, 0)
+              const canOrder = d.available && settings.orderingEnabled
+              return (
+                <tr key={d.id} className="border-b border-line align-middle last:border-b-0">
+                  <th scope="row" className="py-4 pr-4 font-normal">
                     <button
                       type="button"
                       onClick={() => openDish(d.id)}
-                      aria-label={`Choose booking window and add ${d.name} to order`}
+                      className="text-left"
+                      aria-label={`${d.name}. View details`}
+                    >
+                      <span className="block font-display text-xl leading-tight text-ink">{d.name}</span>
+                      {d.tagline ? <span className="mt-0.5 block text-sm text-ink-soft">{d.tagline}</span> : null}
+                    </button>
+                  </th>
+                  <td className="tabular px-5 py-4 text-right text-[0.9375rem] font-medium text-ink">
+                    {fmt(d.priceCents)}
+                  </td>
+                  {(d.bookingPrices ?? []).map((t, i) => (
+                    <td
+                      key={t.days}
                       className={cn(
-                        "relative grid size-11 place-items-center rounded-full transition",
-                        inCart ? "bg-ink text-paper" : "text-ink ring-1 ring-ink/20 hover:bg-ink hover:text-paper",
+                        "tabular px-5 py-4 text-right text-[0.9375rem] font-medium",
+                        i === best ? "text-brand" : "text-ink",
                       )}
                     >
-                      <Plus className="size-5" />
-                      {inCart ? (
-                        <span className="tabular absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[0.6875rem] leading-5 font-semibold text-white">
-                          {inCart}
-                        </span>
-                      ) : null}
-                    </button>
-                  ) : null}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+                      {fmt(t.priceCents)}
+                    </td>
+                  ))}
+                  <td className="py-4 pr-1.5 pl-2 text-right">
+                    {canOrder ? (
+                      <button
+                        type="button"
+                        onClick={() => openDish(d.id)}
+                        aria-label={`Choose booking window and add ${d.name} to order`}
+                        className={cn(
+                          "relative grid size-11 place-items-center rounded-full transition",
+                          inCart ? "bg-ink text-paper" : "text-ink ring-1 ring-ink/20 hover:bg-ink hover:text-paper",
+                        )}
+                      >
+                        <Plus className="size-5" />
+                        {inCart ? (
+                          <span className="tabular absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-brand px-1 text-[0.6875rem] leading-5 font-semibold text-white">
+                            {inCart}
+                          </span>
+                        ) : null}
+                      </button>
+                    ) : null}
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
       <p className="mt-3 text-sm text-ink-soft">
-        Normal prices apply to bookings made less than 30 days ahead. Full payment is required to secure early-bird prices.
+        Normal prices apply to bookings made less than 30 days ahead. Full payment is required to secure early-bird
+        prices.
       </p>
     </div>
   )
