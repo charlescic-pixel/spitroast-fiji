@@ -13,7 +13,7 @@ export function Gallery() {
 
   return (
     <section className="bg-bone">
-      <div className="mx-auto max-w-[1440px] px-4 pt-28 pb-20 sm:px-8 md:pt-32 md:pb-28 lg:px-12">
+      <div className="mx-auto max-w-[1440px] px-4 pt-28 sm:px-8 md:pt-32 lg:px-12">
         <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
           <ArrowLeft className="size-4" />
           Back to home
@@ -25,32 +25,33 @@ export function Gallery() {
         <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft">
           A look at some of what we&apos;ve cooked, from takeaway boxes to whole roast pigs for the big occasions.
         </p>
-
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:auto-rows-[15rem] md:grid-cols-3 lg:auto-rows-[20rem]">
-          {PHOTOS.map((p, i) => (
-            <li key={p.src} className={i === 0 ? "col-span-2 md:col-span-2 md:row-span-2" : undefined}>
-              <button
-                type="button"
-                onClick={() => setOpen(i)}
-                aria-label={`View larger: ${p.alt}`}
-                className="group relative block aspect-square size-full overflow-hidden rounded-3xl bg-ink/5 ring-1 ring-ink/10 focus-visible:ring-2 focus-visible:ring-ink md:aspect-auto"
-              >
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  sizes={i === 0 ? "(min-width: 768px) 66vw, 92vw" : "(min-width: 768px) 33vw, 46vw"}
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                />
-              </button>
-            </li>
-          ))}
-        </ul>
       </div>
+
+      <ul className="mt-10 grid grid-cols-4 gap-3 px-4 pb-20 sm:px-8 lg:px-12 md:pb-28">
+        {PHOTOS.map((p, i) => (
+          <li key={p.src}>
+            <button
+              type="button"
+              onClick={() => setOpen(i)}
+              aria-label={`View larger: ${p.alt}`}
+              className="group relative block aspect-[9/8] size-full overflow-hidden bg-ink/5 ring-1 ring-ink/10 focus-visible:ring-2 focus-visible:ring-ink"
+            >
+              <Image
+                src={p.src}
+                alt={p.alt}
+                fill
+                sizes="25vw"
+                unoptimized
+                className="object-cover transition duration-500 group-hover:scale-[1.03]"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <Dialog open={open !== null} onOpenChange={(o) => !o && setOpen(null)}>
         {photo ? (
-          <DialogContent className="max-w-[min(64rem,calc(100%-1.5rem))] gap-0 overflow-hidden rounded-3xl border-0 bg-ink p-0">
+          <DialogContent className="max-w-[min(64rem,calc(100%-1.5rem))] gap-0 overflow-hidden rounded-none border-0 bg-ink p-0">
             <DialogTitle className="sr-only">Past order photo</DialogTitle>
             <DialogDescription className="sr-only">{photo.alt}</DialogDescription>
             <div className="relative h-[min(80svh,52rem)] w-full">
@@ -59,6 +60,7 @@ export function Gallery() {
                 alt={photo.alt}
                 fill
                 sizes="(min-width: 1024px) 64rem, 96vw"
+                unoptimized
                 className="object-contain"
               />
             </div>
