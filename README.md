@@ -1,27 +1,63 @@
-# Sorrel — restaurant website & kitchen dashboard
+# Spitroast Fiji: website & kitchen dashboard
 
-A complete single-restaurant starter by Profit Studio: an editorial storefront with an animated dish showcase, a full menu, pickup and delivery ordering, and a phone-friendly dashboard for orders, menu and settings.
+The website and order dashboard for **Spitroast Fiji**, a family-run spit-roast pork business in Lami, Suva. Built from the Sorrel restaurant starter by Profit Studio.
 
-**Live demo: [sorrel-restaurant-demo.vercel.app](https://sorrel-restaurant-demo.vercel.app)** · **Demo dashboard: [/admin](https://sorrel-restaurant-demo.vercel.app/admin)**
+**Live site: [spitroast-fiji.vercel.app](https://spitroast-fiji.vercel.app)** (Demo Mode, hosted on Vercel; it redeploys automatically whenever `main` is pushed to GitHub).
 
-![The Sorrel homepage: a seasonal restaurant with a large dish photo and the menu below](docs/images/storefront.jpg)
+**Business details:** Spitroast Shack, Lami, Fiji · phone 918-5157 · open 10:00-16:00 every day · prices in FJD.
 
-| The dish showcase | On a phone | The dashboard |
-| --- | --- | --- |
-| ![The interactive dish showcase](docs/images/showcase.jpg) | ![The menu on a phone](docs/images/mobile-menu.jpg) | ![The orders dashboard](docs/images/dashboard.jpg) |
+## What the site has
 
-What's inside:
+- **Home page:** hero with a rotating ring of menu names around a photo slideshow (up to 10 photos from the gallery), the menu, our story, and a "Find us" section with hours and location.
+- **Menu:** whole-pig packages in two groups ("We provide pork & roasting" and "Customer provides their own pork"), plus sides and drinks. Pig packages show early-booking prices (30-59 days ahead save 5%, 60-89 days 10%, 90+ days 15%) in a table that slides sideways on a phone. A dish switched off shows an "Unavailable" label.
+- **Ordering:** cart, pickup or delivery, choice of booking window for pig packages, opening-hours checks, and prices always worked out on the server.
+- **Gallery** (`/gallery`): photos of past orders, on their own page.
+- **Journal** (`/journal`): a list of stories with a photo, date and short blurb. Each one opens its own page. The first is **People** (`/journal/people`), about co-owner and exec chef Leon Cokanasiga.
+- **Footer:** contact details and links to Facebook, Instagram and TikTok.
+- **Dashboard** at `/admin`: orders, menu (including early-booking prices), categories and settings.
 
-- **The storefront:** hero, an interactive dish showcase (scroll-driven on desktop, swipe on phones), the full menu with categories, dietary filters and allergens, dish details, story, opening hours and location.
-- **Ordering:** a cart, pickup or delivery, delivery fee and minimum, "as soon as possible" or a later time, all checked against your opening hours. Prices are always calculated on the server.
-- **The dashboard** at `/admin`: live orders and their status, the menu with photos, prices and sold-out switches, categories, and restaurant settings.
+## Where to change things
+
+| To change | Edit |
+|---|---|
+| Business name, address, phone, hours, menu, dishes, story, hero words | `lib/seed.ts` |
+| Journal stories (photo, date, blurb) | `lib/journal.ts`, plus a page under `app/(site)/journal/` |
+| Leon's page (name, role, photo, write-up) | `lib/owner.ts` |
+| Gallery and slideshow photos | `lib/photos.ts` and `public/images/` |
+| Colours and fonts | `app/globals.css`, `app/layout.tsx` |
+| Social links | `components/site/site-footer.tsx` (Facebook, TikTok) and Settings in the dashboard (Instagram) |
+
+In Demo Mode a visitor's browser remembers the sample data, so after changing `lib/seed.ts` use "clear site data" in the browser to see the change on your own machine. Visitors to the live site always get the latest.
+
+## Still to do
+
+- **Payment:** the site takes no payment. The plan is M-PAiSA and bank-transfer details shown on the order confirmation, with payment matched to orders by hand.
+- **Orders reach the kitchen:** Supabase is not connected, so Demo Mode orders stay in the customer's browser and `/admin` is open to anyone. A database update is also needed so early-booking prices save.
+- **Contact email** is still a placeholder (`hello@example.com`), and the directions link points to Facebook instead of Google Maps.
+- **Journal text** for Leon's page, and a larger original of his photo and the Our Story photo.
+- Own web address, privacy and terms pages, FAQ and event enquiry form.
+
+## Running it on your computer
+
+Install [Node.js 22](https://nodejs.org), then:
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 for the website and http://localhost:3000/admin for the demo dashboard.
+
+## About the starter
+
+The rest of this file describes the Sorrel starter this site is built from: the two modes, connecting Supabase for real orders, and how the security works. The Hostinger steps apply only if you host there; this site is on Vercel.
 
 It runs in two modes:
 
 | | Demo Mode (default) | Production Mode |
 |---|---|---|
 | Needs | Nothing | A Supabase project (the free plan works) |
-| Menu & settings | Sample restaurant | Your database, edited in the dashboard |
+| Menu & settings | Sample data | Your database, edited in the dashboard |
 | Orders | Saved in the visitor's browser only, clearly labelled, never sent | Saved securely, priced on the server |
 | Dashboard | Open demo, changes stay in that browser | Staff login required |
 
@@ -214,4 +250,4 @@ It creates a few synthetic orders and one image and deletes them afterwards. The
 
 ## License & credits
 
-MIT License (see [LICENSE](LICENSE)). Food and interior photography from [Unsplash](https://unsplash.com) (Unsplash License), cropped and optimised for this project. Typefaces: Fraunces and Instrument Sans (SIL Open Font License), loaded via `next/font`.
+MIT License (see [LICENSE](LICENSE)). Built from the Sorrel starter by Profit Studio. Spitroast Fiji photos belong to the business. Typefaces: Alfa Slab One, Barlow and Great Vibes (SIL Open Font License), loaded via `next/font`.
