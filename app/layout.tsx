@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from "next"
-import { Alfa_Slab_One, Barlow } from "next/font/google"
+import { Alfa_Slab_One, Barlow, Great_Vibes } from "next/font/google"
 import { Toaster } from "sonner"
 import { getStorefrontData } from "@/lib/data/storefront"
 import "./globals.css"
 
 const slab = Alfa_Slab_One({
   variable: "--font-slab",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+})
+
+/** The flowing script from the logo, used for the restaurant name in the footer. */
+const script = Great_Vibes({
+  variable: "--font-script",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -42,7 +50,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${slab.variable} ${barlow.variable} antialiased`}>
+    <html lang="en" className={`${slab.variable} ${script.variable} ${barlow.variable} antialiased`}>
       <body className="min-h-svh">
         {children}
         <Toaster

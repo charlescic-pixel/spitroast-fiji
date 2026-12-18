@@ -15,7 +15,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1440px] px-4 pt-16 pb-10 sm:px-8 lg:px-12">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="font-display text-[clamp(3.5rem,12vw,8rem)] leading-[0.85] font-[420] tracking-[-0.03em] italic">
+            <p className="font-[family-name:var(--font-script)] text-[clamp(4rem,14vw,9.5rem)] leading-[0.95]">
               {settings.name}
             </p>
             <p className="mt-4 max-w-sm text-paper/60">{settings.description}</p>
