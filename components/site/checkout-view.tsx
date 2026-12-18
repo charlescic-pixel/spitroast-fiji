@@ -1,5 +1,6 @@
 "use client"
 
+import { PaymentBox } from "@/components/site/payment-box"
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { AlertTriangle, ArrowLeft, Bike, Check, Info, Loader2, Store } from "lucide-react"
@@ -264,6 +265,7 @@ export function CheckoutView() {
               <dd className="tabular">{fmt(c.totalCents)}</dd>
             </div>
           </dl>
+          <PaymentBox orderNumber={c.number} amount={fmt(c.totalCents)} phone={settings.phone} />
           <div className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/"
@@ -527,8 +529,8 @@ export function CheckoutView() {
             ) : null}
             <p className="mt-3 text-xs text-ink-soft">
               {mode === "live"
-                ? "Final prices are confirmed by the restaurant when you place the order. Please pay before delivery or collection."
-                : "Please pay before delivery or collection."}
+                ? "Final prices are confirmed by the restaurant when you place the order. Please pay by M-PAiSA or bank transfer before delivery or collection. Payment details are shown after you order."
+                : "Please pay by M-PAiSA or bank transfer before delivery or collection."}
             </p>
 
             {formError ? (

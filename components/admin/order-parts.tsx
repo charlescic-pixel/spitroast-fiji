@@ -18,7 +18,7 @@ export const STATUS_STYLES: Record<OrderStatus, string> = {
 }
 
 const ACTION_LABELS: Partial<Record<OrderStatus, string>> = {
-  accepted: "Accept order",
+  accepted: "Payment received · accept order",
   preparing: "Start preparing",
   ready: "Mark ready",
   completed: "Complete",
@@ -123,6 +123,14 @@ export function OrderDetail({ order, settings }: { order: Order; settings: Setti
 
   async function go(status: OrderStatus) {
     if (status === "cancelled" && !confirm(`Cancel order #${order.number}? Let ${order.customerName} know by phone.`)) return
+    if (
+      order.status === "new" &&
+      status === "accepted" &&
+      !confirm(
+        `Have you received ${fmt(order.totalCents)} by M-PAiSA with reference #${order.number}?\n\nPress OK to confirm payment and that you will action this order.`,
+      )
+    )
+      return
     setBusy(status)
     await setOrderStatus(order, status)
     setBusy(null)
@@ -139,6 +147,13 @@ export function OrderDetail({ order, settings }: { order: Order; settings: Setti
         Placed {clockTime(order.createdAt, settings)}
         {order.updatedAt !== order.createdAt ? ` · updated ${clockTime(order.updatedAt, settings)}` : ""}
       </p>
+
+      {order.status === "new" ? (
+        <p className="mt-4 rounded-2xl bg-[#f6e6c4] p-4 text-sm text-[#5c3f0c]">
+          <strong>Waiting for payment.</strong> Check your M-PAiSA for {fmt(order.totalCents)} with the reference #{order.number}.
+          Once it has arrived, press “Payment received · accept order” to confirm you will action it.
+        </p>
+      ) : null}
 
       {/* Actions */}
       {primary || canCancel ? (
@@ -238,7 +253,7 @@ export function OrderDetail({ order, settings }: { order: Order; settings: Setti
             </div>
           ) : null}
           <div className="flex justify-between pt-1 text-lg font-semibold">
-            <dt>To collect</dt>
+            <dt>{order.status === "new" ? "To be paid" : "Total"}</dt>
             <dd className="tabular">{fmt(order.totalCents)}</dd>
           </div>
         </dl>
