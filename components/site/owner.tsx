@@ -48,11 +48,11 @@ export function Owner() {
           </div>
 
           {hasQa ? (
-            <dl className="mt-12 max-w-6xl space-y-9">
+            <dl className="mt-12 max-w-6xl space-y-9 font-[family-name:var(--font-journal)]">
               {OWNER.qa.map((item) => (
                 <div key={item.q}>
-                  <dt className="text-[1.0625rem] font-bold text-ink">{item.q}</dt>
-                  <dd className="mt-3 space-y-2 text-[1.0625rem] leading-relaxed text-ink-soft">
+                  <dt className="text-[0.9375rem] font-medium text-ink">{item.q}</dt>
+                  <dd className="mt-3 space-y-2 text-[0.875rem] leading-relaxed text-ink-soft">
                     {item.a.map((line, i) => (
                       <p key={i}>{line}</p>
                     ))}

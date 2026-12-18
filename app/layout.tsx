@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Alfa_Slab_One, Barlow, Great_Vibes } from "next/font/google"
+import { Alfa_Slab_One, Barlow, DM_Mono, Great_Vibes } from "next/font/google"
 import { Toaster } from "sonner"
 import { getStorefrontData } from "@/lib/data/storefront"
 import "./globals.css"
@@ -16,6 +16,14 @@ const script = Great_Vibes({
   variable: "--font-script",
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
+})
+
+/** The typewriter-style font used for the Journal Q&A. */
+const mono = DM_Mono({
+  variable: "--font-journal",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 })
 
@@ -50,7 +58,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${slab.variable} ${script.variable} ${barlow.variable} antialiased`}>
+    <html lang="en" className={`${slab.variable} ${script.variable} ${mono.variable} ${barlow.variable} antialiased`}>
       <body className="min-h-svh">
         {children}
         <Toaster
