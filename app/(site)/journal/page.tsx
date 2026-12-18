@@ -35,9 +35,11 @@ export default function JournalPage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <p className="eyebrow mt-5 font-normal text-ink">{e.date}</p>
-                <p className="mt-2 truncate text-[0.8125rem] leading-relaxed font-normal text-ink">{e.blurb}</p>
-                <span className="mt-4 inline-block text-xs font-normal text-ink underline underline-offset-4">
+                <p className="eyebrow mt-5 text-[0.625rem] font-normal text-ink">{e.date}</p>
+                <p className="mt-3 truncate text-[0.8125rem] leading-relaxed font-medium tracking-[0.22em] text-[#111]">
+                  {e.blurb}
+                </p>
+                <span className="eyebrow mt-3 inline-block text-[0.625rem] font-normal text-ink underline underline-offset-4">
                   Read more
                 </span>
               </Link>
