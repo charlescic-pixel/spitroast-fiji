@@ -47,10 +47,6 @@ export const OWNER = {
       ],
     },
     {
-      q: "What do you secretly not mind about lockdown?",
-      a: ["Having more family time, and getting to bond and align with myself and my family."],
-    },
-    {
       q: "What's been the biggest challenge?",
       a: [
         "Trying every day to balance and regulate my three trinities: humility, discernment and, most important of all, wisdom.",
