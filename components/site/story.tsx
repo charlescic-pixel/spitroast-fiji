@@ -29,7 +29,7 @@ export function Story() {
           <h2 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[0.98] tracking-[-0.02em] text-balance">
             {settings.storyTitle}
           </h2>
-          <div className="mt-8 max-w-xl space-y-5 text-[1.0625rem] leading-relaxed text-moss-ink/80">
+          <div className="mt-8 max-w-xl space-y-5 font-[family-name:var(--font-journal)] text-[0.9375rem] leading-relaxed text-moss-ink/80">
             {paragraphs.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
