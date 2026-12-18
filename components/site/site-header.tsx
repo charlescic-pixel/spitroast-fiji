@@ -21,7 +21,7 @@ export function Wordmark({ className }: { className?: string }) {
   const { settings } = useStore()
   if (settings.logoUrl) {
     return (
-      <span className={cn("relative block h-12 w-36 sm:h-[4.5rem] sm:w-64", className)}>
+      <span className={cn("relative block h-11 w-32 sm:h-[4.5rem] sm:w-64", className)}>
         <Image
           src={settings.logoUrl}
           alt={settings.name}

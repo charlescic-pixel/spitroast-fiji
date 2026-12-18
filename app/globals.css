@@ -102,11 +102,13 @@
     @apply font-sans;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
+    overflow-x: clip;
   }
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
+    overflow-x: clip;
   }
   ::selection {
     background: color-mix(in oklab, var(--brand) 30%, transparent);
