@@ -224,7 +224,10 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
               const inCart = lines.filter((l) => l.dishId === d.id).reduce((n, l) => n + l.quantity, 0)
               const canOrder = d.available && settings.orderingEnabled
               return (
-                <tr key={d.id} className="border-b border-line align-middle last:border-b-0">
+                <tr
+                  key={d.id}
+                  className={cn("border-b border-line align-middle last:border-b-0", !d.available && "text-ink/50")}
+                >
                   <th scope="row" className="py-4 pr-4 font-normal">
                     <button
                       type="button"
@@ -232,11 +235,28 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
                       className="text-left"
                       aria-label={`${d.name}. View details`}
                     >
-                      <span className="block font-display text-xl leading-tight text-ink">{d.name}</span>
+                      <span
+                        className={cn(
+                          "block font-display text-xl leading-tight text-ink",
+                          !d.available && "opacity-50",
+                        )}
+                      >
+                        {d.name}
+                      </span>
                       {d.tagline ? <span className="mt-0.5 block text-sm text-ink-soft">{d.tagline}</span> : null}
+                      {!d.available ? (
+                        <span className="mt-1.5 inline-block rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand">
+                          Unavailable
+                        </span>
+                      ) : null}
                     </button>
                   </th>
-                  <td className="tabular px-5 py-4 text-right text-[0.9375rem] font-medium text-ink">
+                  <td
+                    className={cn(
+                      "tabular px-5 py-4 text-right text-[0.9375rem] font-medium text-ink",
+                      !d.available && "opacity-50",
+                    )}
+                  >
                     {fmt(d.priceCents)}
                   </td>
                   {(d.bookingPrices ?? []).map((t, i) => (
@@ -245,6 +265,7 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
                       className={cn(
                         "tabular px-5 py-4 text-right text-[0.9375rem] font-medium",
                         i === best ? "text-brand" : "text-ink",
+                        !d.available && "opacity-50",
                       )}
                     >
                       {fmt(t.priceCents)}
@@ -319,7 +340,7 @@ function MenuRow({ dish }: { dish: Dish }) {
           ) : null}
           <span className="mt-2 flex flex-wrap items-center gap-1.5">
             {!dish.available ? (
-              <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">Sold out</span>
+              <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">Unavailable</span>
             ) : null}
             {dish.dietary.map((t) => (
               <abbr
