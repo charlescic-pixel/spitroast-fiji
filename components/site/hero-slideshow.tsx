@@ -43,7 +43,7 @@ export function HeroSlideshow() {
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[34rem] lg:max-w-none"
+      className="relative mx-auto w-full max-w-[40rem] lg:max-w-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -65,8 +65,7 @@ export function HeroSlideshow() {
       aria-roledescription="carousel"
       aria-label="Photos of our food"
     >
-      <div className="relative ml-[6%] aspect-square w-[90%] sm:ml-[10%] sm:w-[86%] lg:ml-[6%] lg:w-[min(92%,44rem)]">
-        <div aria-hidden className="absolute inset-[-3%] translate-x-[4%] translate-y-[2%] rounded-full bg-brand" />
+      <div className="relative mx-auto aspect-square w-full lg:w-[min(100%,50rem)]">
         <div className="relative size-full overflow-hidden rounded-full bg-ink shadow-xl ring-1 ring-ink/10">
           {SLIDES.map((s, i) => (
             <Image
@@ -74,7 +73,7 @@ export function HeroSlideshow() {
               src={s.src}
               alt={s.alt}
               fill
-              sizes="(min-width: 1024px) 44rem, 90vw"
+              sizes="(min-width: 1024px) 50rem, 95vw"
               priority={i === 0}
               aria-hidden={i !== index}
               className={cn(
