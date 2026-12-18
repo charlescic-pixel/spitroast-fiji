@@ -35,6 +35,7 @@ In Demo Mode a visitor's browser remembers the sample data, so after changing `l
 - **Orders reach the kitchen:** Supabase is not connected, so Demo Mode orders stay in the customer's browser and `/admin` is open to anyone. A database update is also needed so early-booking prices save.
 - **Contact email** is still a placeholder (`hello@example.com`), and the directions link points to Facebook instead of Google Maps.
 - **Journal text** for Leon's page, and a larger original of his photo and the Our Story photo.
+- **Make it an app:** the plan is for Spitroast Fiji to also work as an app on phones (not just a website). How is still to be decided.
 - Own web address, privacy and terms pages, FAQ and event enquiry form.
 
 ## Running it on your computer
