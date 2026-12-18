@@ -95,7 +95,7 @@ export function Visit() {
                 <p className="font-display text-xl">Pickup</p>
                 <p className="mt-1 text-ink-soft">
                   {settings.pickupEnabled
-                    ? "Pay at the counter by card or cash."
+                    ? "Full payment required when ordering."
                     : "Not available online at the moment."}
                 </p>
               </li>
@@ -108,7 +108,7 @@ export function Visit() {
                 </p>
               </li>
               <li className="border-t border-line pt-5">
-                <p className="font-display text-xl">Allergies & large groups</p>
+                <p className="font-display text-xl">Large groups</p>
                 <p className="mt-1 text-ink-soft">Call us before you order and we&apos;ll talk you through it.</p>
               </li>
             </ul>

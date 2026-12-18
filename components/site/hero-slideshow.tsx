@@ -3,35 +3,12 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { PHOTOS } from "@/lib/photos"
 import { cn } from "@/lib/utils"
 
-/** The photos in the homepage slideshow, in order. Add, remove or reorder them here. */
-const SLIDES = [
-  {
-    src: "/images/hero/slide-1.webp",
-    alt: "A whole spit-roasted pig on palm leaves, with sliced watermelon and pineapple",
-  },
-  {
-    src: "/images/hero/slide-2.webp",
-    alt: "A whole roast pig with crisp golden skin on a platter of tropical fruit",
-  },
-  {
-    src: "/images/hero/slide-3.webp",
-    alt: "Takeaway boxes of carved roast pork with crackling, slaw, lime and chilli",
-  },
-  {
-    src: "/images/hero/slide-4.webp",
-    alt: "Carved spit-roast pork with golden crackling and fresh slaw in a takeaway box",
-  },
-  {
-    src: "/images/hero/slide-5.webp",
-    alt: "Glazed roast pork ribs with spring onion and a chilli",
-  },
-  {
-    src: "/images/hero/slide-6.webp",
-    alt: "Roast pork with crackling, a fresh carrot salad and a lime half",
-  },
-]
+/** The slideshow shows the first 10 photos from the gallery list in lib/photos.ts, in the same order. */
+const MAX_SLIDES = 10
+const SLIDES = PHOTOS.slice(0, MAX_SLIDES)
 
 const SECONDS_PER_SLIDE = 5
 
@@ -121,6 +98,8 @@ export function HeroSlideshow() {
         <div className="relative aspect-[1/0.9] w-full">
           {SLIDES.map((s, i) => {
             const offset = (i - index + SLIDES.length) % SLIDES.length
+            // Only the photos in the stack, the one about to join it and the one just leaving are on the page.
+            if (offset > 3 && offset < SLIDES.length - 1) return null
             const pos = POSITIONS[offset] ?? (offset === SLIDES.length - 1 ? LEAVING : HIDDEN)
             return (
               <div
@@ -163,25 +142,32 @@ export function HeroSlideshow() {
           >
             <ChevronLeft className="size-5" />
           </button>
-          <div className="flex items-center gap-1">
-            {SLIDES.map((s, i) => (
-              <button
-                key={s.src}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Show photo ${i + 1} of ${SLIDES.length}`}
-                aria-current={i === index ? "true" : undefined}
-                className="group grid size-6 place-items-center rounded-full pointer-coarse:size-9"
-              >
-                <span
-                  className={cn(
-                    "block h-2 rounded-full bg-ink transition-all",
-                    i === index ? "w-6 opacity-90" : "w-2 opacity-30 group-hover:opacity-60",
-                  )}
-                />
-              </button>
-            ))}
-          </div>
+          {SLIDES.length > 8 ? (
+            // Too many photos for a row of dots to fit on a phone, so show a counter instead.
+            <p className="tabular min-w-16 text-center text-sm font-medium text-ink-soft">
+              {index + 1} / {SLIDES.length}
+            </p>
+          ) : (
+            <div className="flex items-center gap-1">
+              {SLIDES.map((s, i) => (
+                <button
+                  key={s.src}
+                  type="button"
+                  onClick={() => setIndex(i)}
+                  aria-label={`Show photo ${i + 1} of ${SLIDES.length}`}
+                  aria-current={i === index ? "true" : undefined}
+                  className="group grid size-6 place-items-center rounded-full pointer-coarse:size-9"
+                >
+                  <span
+                    className={cn(
+                      "block h-2 rounded-full bg-ink transition-all",
+                      i === index ? "w-6 opacity-90" : "w-2 opacity-30 group-hover:opacity-60",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
           <button
             type="button"
             onClick={() => go(1)}

@@ -229,7 +229,7 @@ export function CheckoutView() {
             {c.demo
               ? "Your order was saved in this browser only, so you can see how it appears in the demo dashboard. No restaurant has received it and nobody is cooking it."
               : c.fulfillment === "pickup"
-                ? `The kitchen has your order. ${c.requestedTime ? `It will be ready at ${c.requestedTime}. ` : ""}Pay at the counter when you collect.`
+                ? `The kitchen has your order. ${c.requestedTime ? `It will be ready at ${c.requestedTime}. ` : ""}Full payment is required when ordering.`
                 : `The kitchen has your order. ${c.requestedTime ? `We'll aim to deliver around ${c.requestedTime}` : "We'll deliver as soon as it's ready"} to ${c.address}. Pay the rider by card or cash.`}
           </p>
           {!c.demo ? (
@@ -354,7 +354,7 @@ export function CheckoutView() {
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {(
                 [
-                  { value: "pickup", label: "Pickup", note: "Pay at the counter", icon: Store, enabled: settings.pickupEnabled },
+                  { value: "pickup", label: "Pickup", note: "Full payment required when ordering", icon: Store, enabled: settings.pickupEnabled },
                   {
                     value: "delivery",
                     label: "Delivery",
@@ -461,7 +461,7 @@ export function CheckoutView() {
                 value={form.notes}
                 onChange={set("notes")}
                 error={errors.notes}
-                hint="Allergies, doorbell, cutlery…"
+                hint="Doorbell, cutlery…"
                 className="sm:col-span-2"
                 multiline
               />
