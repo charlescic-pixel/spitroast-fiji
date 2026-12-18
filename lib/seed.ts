@@ -44,7 +44,7 @@ export const seedSettings: Settings = {
   storyTitle: "It started with one small fire.",
   storyBody:
     "It began the way good things do: quietly, at home, with two people and a dream. In Lami Town, Suva, a husband and wife opened their own door to the world.\n\nA decade in the food industry had taught them the craft, but it was always someone else's table. So they stepped out on their own, and gave their little flame a name: Spitroast Fiji.\n\nFamily owned, family run, and still true to where it began. Pork turned slowly over the fire, until the skin crackles and the meat falls tender.",
-  instagramUrl: "https://www.facebook.com/spitroastfiji/",
+  instagramUrl: "https://www.instagram.com/spitroastfiji/",
   brandAccent: "#b8401c",
 }
 

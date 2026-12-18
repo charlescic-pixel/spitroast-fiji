@@ -4,6 +4,9 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { useStore } from "@/components/providers/store-provider"
 
+const FACEBOOK_URL = "https://www.facebook.com/spitroastfiji/"
+const TIKTOK_URL = "https://www.tiktok.com/@spitroastfiji"
+
 export function SiteFooter() {
   const { settings, mode } = useStore()
   const [year, setYear] = useState<number | null>(null)
@@ -39,11 +42,17 @@ export function SiteFooter() {
             <Link href="/#menu" className="mt-1 text-paper/85 hover:text-paper">Menu</Link>
             <Link href="/#story" className="text-paper/85 hover:text-paper">Story</Link>
             <Link href="/#visit" className="text-paper/85 hover:text-paper">Hours & location</Link>
+            <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" className="text-paper/85 hover:text-paper">
+              Facebook
+            </a>
             {settings.instagramUrl ? (
               <a href={settings.instagramUrl} target="_blank" rel="noreferrer" className="text-paper/85 hover:text-paper">
-                {/facebook\.com/i.test(settings.instagramUrl) ? "Facebook" : "Instagram"}
+                Instagram
               </a>
             ) : null}
+            <a href={TIKTOK_URL} target="_blank" rel="noreferrer" className="text-paper/85 hover:text-paper">
+              TikTok
+            </a>
           </nav>
         </div>
         <div className="mt-14 flex flex-col gap-3 border-t border-paper/10 pt-6 text-sm text-paper/45 sm:flex-row sm:items-center sm:justify-between">
