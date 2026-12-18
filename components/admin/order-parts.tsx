@@ -196,6 +196,19 @@ export function OrderDetail({ order, settings }: { order: Order; settings: Setti
         <p className="mt-5 text-sm text-ink-soft">This order is {STATUS_LABELS[order.status].toLowerCase()}. No further steps.</p>
       )}
 
+      {/* Tap-to-text: opens the phone's messages with the note ready to send. */}
+      {order.status !== "new" && order.status !== "cancelled" ? (
+        <a
+          href={`sms:${order.phone.replace(/[^\d+]/g, "")}?&body=${encodeURIComponent(
+            `Hi ${order.customerName.split(" ")[0]}, it's Spitroast Fiji. We've received your payment and order #${order.number}. We're on it! Thank you.`,
+          )}`}
+          className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium ring-1 ring-ink/20"
+        >
+          <MessageSquareText className="size-4" />
+          Text customer: order received
+        </a>
+      ) : null}
+
       {/* Fulfillment */}
       <section className="mt-7 grid gap-4 rounded-2xl bg-bone p-4 sm:grid-cols-2">
         <div>
