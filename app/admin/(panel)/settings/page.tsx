@@ -121,7 +121,7 @@ function SettingsPage() {
           </div>
         </Section>
 
-        <Section id="ordering" title="Ordering" description="Customers pay when they collect or on delivery. No payment is taken online.">
+        <Section id="ordering" title="Ordering" description="Customers pay before delivery or collection.">
           <div className="divide-y divide-line rounded-2xl bg-bone px-4">
             <Toggle label="Accept online orders" checked={s.orderingEnabled} onChange={(v) => set("orderingEnabled", v)} />
             <Toggle label="Pickup" checked={s.pickupEnabled} onChange={(v) => set("pickupEnabled", v)} />

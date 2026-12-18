@@ -29,7 +29,7 @@ export function CartSheet() {
         <div className="border-b border-line px-5 pt-5 pb-4 sm:px-6 sm:pt-6">
           <SheetTitle className="font-display text-2xl font-[420] text-ink">Your order</SheetTitle>
           <SheetDescription className="text-ink-soft">
-            {cart.count ? `${cart.count} ${cart.count === 1 ? "item" : "items"} · pay on ${settings.deliveryEnabled ? "pickup or delivery" : "pickup"}` : "Nothing here yet."}
+            {cart.count ? `${cart.count} ${cart.count === 1 ? "item" : "items"} · pay before ${settings.deliveryEnabled ? "pickup or delivery" : "pickup"}` : "Nothing here yet."}
           </SheetDescription>
         </div>
 

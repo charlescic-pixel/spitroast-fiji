@@ -187,7 +187,7 @@ export function OrderDetail({ order, settings }: { order: Order; settings: Setti
           <h3 className="eyebrow text-ink-soft">{order.fulfillment === "delivery" ? "Delivery" : "Pickup"}</h3>
           <p className="mt-1.5 font-medium">{order.requestedTime ? `Requested for ${order.requestedTime}` : "As soon as possible"}</p>
           {order.fulfillment === "delivery" ? <p className="mt-1 text-sm whitespace-pre-line">{order.address}</p> : null}
-          <p className="mt-1 text-sm text-ink-soft">Pay on {order.fulfillment === "delivery" ? "delivery" : "pickup"}</p>
+          <p className="mt-1 text-sm text-ink-soft">Pay before {order.fulfillment === "delivery" ? "delivery" : "pickup"}</p>
         </div>
         <div>
           <h3 className="eyebrow text-ink-soft">Customer</h3>

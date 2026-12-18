@@ -230,7 +230,7 @@ export function CheckoutView() {
               ? "Your order was saved in this browser only, so you can see how it appears in the demo dashboard. No restaurant has received it and nobody is cooking it."
               : c.fulfillment === "pickup"
                 ? `The kitchen has your order. ${c.requestedTime ? `It will be ready at ${c.requestedTime}. ` : ""}Full payment is required when ordering.`
-                : `The kitchen has your order. ${c.requestedTime ? `We'll aim to deliver around ${c.requestedTime}` : "We'll deliver as soon as it's ready"} to ${c.address}. Pay the rider by card or cash.`}
+                : `The kitchen has your order. ${c.requestedTime ? `We'll aim to deliver around ${c.requestedTime}` : "We'll deliver as soon as it's ready"} to ${c.address}. Full payment is required before delivery.`}
           </p>
           {!c.demo ? (
             <p className="mt-3 text-sm text-ink-soft">
@@ -260,7 +260,7 @@ export function CheckoutView() {
               </div>
             ) : null}
             <div className="flex justify-between font-display text-xl">
-              <dt>{c.demo ? "Total" : "To pay on " + (c.fulfillment === "pickup" ? "pickup" : "delivery")}</dt>
+              <dt>{c.demo ? "Total" : "To pay before " + (c.fulfillment === "pickup" ? "pickup" : "delivery")}</dt>
               <dd className="tabular">{fmt(c.totalCents)}</dd>
             </div>
           </dl>
@@ -527,8 +527,8 @@ export function CheckoutView() {
             ) : null}
             <p className="mt-3 text-xs text-ink-soft">
               {mode === "live"
-                ? "Final prices are confirmed by the restaurant when you place the order. No payment is taken online."
-                : "No payment is taken online."}
+                ? "Final prices are confirmed by the restaurant when you place the order. Please pay before delivery or collection."
+                : "Please pay before delivery or collection."}
             </p>
 
             {formError ? (
