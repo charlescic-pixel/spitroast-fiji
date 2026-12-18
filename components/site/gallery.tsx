@@ -18,11 +18,10 @@ export function Gallery() {
           <ArrowLeft className="size-4" />
           Back to home
         </Link>
-        <p className="eyebrow mt-8 text-ink-soft">Previous orders</p>
-        <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[0.98] tracking-[-0.02em]">
+        <h1 className="mt-8 text-center font-[family-name:var(--font-journal)] text-[clamp(1.1rem,2.6vw,1.5rem)] font-medium tracking-[0.1em] text-ink uppercase">
           Our past orders
         </h1>
-        <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft">
+        <p className="mx-auto mt-4 max-w-6xl text-center font-[family-name:var(--font-journal)] text-[0.875rem] leading-relaxed text-ink-soft uppercase">
           A look at some of what we&apos;ve cooked, from takeaway boxes to whole roast pigs for the big occasions.
         </p>
       </div>
