@@ -128,7 +128,7 @@ export function HeroSlideshow() {
                 aria-hidden={offset !== 0}
                 onClick={offset === 1 || offset === 2 ? () => setIndex(i) : undefined}
                 className={cn(
-                  "absolute top-1/2 left-0 aspect-square w-[86%] overflow-hidden rounded-full bg-ink shadow-xl ring-1 ring-ink/10",
+                  "absolute top-1/2 left-0 aspect-square w-[86%] overflow-hidden rounded-full shadow-xl",
                   "transition-[transform,opacity,filter] duration-700 ease-in-out motion-reduce:transition-none",
                   (offset === 1 || offset === 2) && "cursor-pointer",
                 )}
