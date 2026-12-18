@@ -18,7 +18,7 @@ export function Owner() {
           Back to journal
         </Link>
 
-        <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center text-center">
+        <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center text-center">
           <p className="eyebrow text-ink-soft">People</p>
           <h1 className="mt-4 max-w-xl text-[clamp(1.05rem,2.4vw,1.5rem)] leading-snug font-medium tracking-[0.1em] text-balance text-ink uppercase">
             {OWNER.name ? (
@@ -42,13 +42,13 @@ export function Owner() {
             />
           </div>
 
-          <div className="mt-12 max-w-2xl space-y-5 text-[1.0625rem] leading-relaxed text-ink-soft empty:hidden">
+          <div className="mt-12 max-w-6xl space-y-5 text-[1.0625rem] leading-relaxed text-ink-soft empty:hidden">
             {hasBlurb ? OWNER.blurb.map((p, i) => <p key={i}>{p}</p>) : null}
             {!hasBlurb && !hasQa ? <p>The owner&apos;s story is coming soon.</p> : null}
           </div>
 
           {hasQa ? (
-            <dl className="mt-12 max-w-2xl space-y-9">
+            <dl className="mt-12 max-w-6xl space-y-9">
               {OWNER.qa.map((item) => (
                 <div key={item.q}>
                   <dt className="text-[1.0625rem] font-bold text-ink">{item.q}</dt>
