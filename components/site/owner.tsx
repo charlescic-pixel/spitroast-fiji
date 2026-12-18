@@ -9,9 +9,9 @@ export function Owner() {
   return (
     <section className="bg-bone">
       <div className="mx-auto max-w-[1440px] px-4 pt-28 pb-20 sm:px-8 md:pt-32 md:pb-28 lg:px-12">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
+        <Link href="/journal" className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
           <ArrowLeft className="size-4" />
-          Back to home
+          Back to journal
         </Link>
 
         <div className="mt-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
