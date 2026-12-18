@@ -22,6 +22,7 @@ export function Owner() {
                 alt={OWNER.photoAlt}
                 fill
                 priority
+                unoptimized
                 sizes="(min-width: 1024px) 42vw, 92vw"
                 className="object-cover"
               />

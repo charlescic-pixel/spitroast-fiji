@@ -10,6 +10,6 @@ export const OWNER = {
   role: "Co-owner + exec chef",
   /** The write-up, one string per paragraph. */
   blurb: [] as string[],
-  photo: "/images/owner/owner-chef-2.webp",
+  photo: "/images/owner/owner-chef-3.webp",
   photoAlt: "The owner of Spitroast Fiji in a black apron and cap, giving a thumbs up over a tray of carved roast pork",
 }
