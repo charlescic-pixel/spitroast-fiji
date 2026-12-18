@@ -159,7 +159,7 @@ export function HeroSlideshow() {
               <text
                 fill="currentColor"
                 className="text-ink-soft"
-                style={{ fontSize: 5.6, fontWeight: 600, letterSpacing: "0.12em" }}
+                style={{ fontFamily: "var(--font-journal)", fontSize: 5.2, fontWeight: 500, letterSpacing: "0.12em" }}
               >
                 <textPath href="#ring-path" textLength="584" lengthAdjust="spacing">
                   {ringText}
