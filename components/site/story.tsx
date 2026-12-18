@@ -17,6 +17,7 @@ export function Story() {
               src="/images/story/team-carving-2.webp"
               alt="Two of our team carving a whole roast pig at an event, with sauces lined up on the table"
               fill
+              unoptimized
               sizes="(min-width: 1024px) 45vw, 92vw"
               className="object-cover"
             />
