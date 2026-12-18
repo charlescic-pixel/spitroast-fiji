@@ -95,7 +95,7 @@ export function Visit() {
                 <p className="font-display text-xl">Pickup</p>
                 <p className="mt-1 text-ink-soft">
                   {settings.pickupEnabled
-                    ? `Ready in about ${settings.prepMinutes} minutes. Pay at the counter by card or cash.`
+                    ? "Pay at the counter by card or cash."
                     : "Not available online at the moment."}
                 </p>
               </li>

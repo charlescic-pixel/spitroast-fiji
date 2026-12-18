@@ -144,13 +144,13 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
 
   return (
     <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <table className="w-full min-w-[40rem] border-collapse text-left">
+      <table className="w-full min-w-[54rem] table-fixed border-collapse text-left">
         <thead>
-          <tr className="border-b border-ink/30 align-bottom">
+          <tr className="border-b border-ink/30 align-top">
             <th scope="col" className="pr-4 pb-3 text-xs font-semibold tracking-wider text-ink-soft uppercase">
               Package
             </th>
-            <th scope="col" className="px-3 pb-3 text-right text-xs font-semibold tracking-wider text-ink-soft uppercase">
+            <th scope="col" className="w-40 px-5 pb-3 text-right text-xs font-semibold tracking-wider text-ink-soft uppercase">
               0–29 days
               <span className="block font-normal tracking-normal normal-case">Normal price</span>
             </th>
@@ -159,17 +159,18 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
                 key={t.days}
                 scope="col"
                 className={cn(
-                  "px-3 pb-3 text-right text-xs font-semibold tracking-wider uppercase",
+                  "w-40 px-5 pb-3 text-right text-xs font-semibold tracking-wider uppercase",
                   i === best ? "text-brand" : "text-ink-soft",
                 )}
               >
                 {t.days}
                 <span className="block font-semibold tracking-normal text-brand normal-case">
-                  Save {t.savePercent}%{i === best ? " · best value" : ""}
+                  Save {t.savePercent}%
                 </span>
+                {i === best ? <span className="block font-normal tracking-normal text-brand normal-case">Best value</span> : null}
               </th>
             ))}
-            <th scope="col" className="w-12 pb-3">
+            <th scope="col" className="w-20 pb-3">
               <span className="sr-only">Add to order</span>
             </th>
           </tr>
@@ -186,19 +187,19 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
                     {d.tagline ? <span className="mt-0.5 block text-sm text-ink-soft">{d.tagline}</span> : null}
                   </button>
                 </th>
-                <td className="tabular px-3 py-4 text-right text-[0.9375rem] font-medium text-ink">{fmt(d.priceCents)}</td>
+                <td className="tabular px-5 py-4 text-right text-[0.9375rem] font-medium text-ink">{fmt(d.priceCents)}</td>
                 {(d.bookingPrices ?? []).map((t, i) => (
                   <td
                     key={t.days}
                     className={cn(
-                      "tabular px-3 py-4 text-right text-[0.9375rem] font-medium",
+                      "tabular px-5 py-4 text-right text-[0.9375rem] font-medium",
                       i === best ? "text-brand" : "text-ink",
                     )}
                   >
                     {fmt(t.priceCents)}
                   </td>
                 ))}
-                <td className="py-4 pl-2 text-right">
+                <td className="py-4 pr-1.5 pl-2 text-right">
                   {canOrder ? (
                     <button
                       type="button"
