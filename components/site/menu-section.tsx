@@ -70,7 +70,7 @@ export function MenuSection() {
           <div>
             <p className="eyebrow text-ink-soft">The full menu</p>
             <h2 className="mt-3 font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
-              One page, cooked to order
+              Cooked to order
             </h2>
           </div>
           <p className="max-w-sm text-ink-soft">
