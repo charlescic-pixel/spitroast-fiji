@@ -26,7 +26,7 @@ export const PHOTOS = [
     alt: "A foil tray of carved roast pork and a rib, with salad, orange and sauces",
   },
   {
-    src: "/images/hero/slide-1.webp",
+    src: "/images/hero/slide-1-b.webp",
     alt: "A whole spit-roasted pig on palm leaves, with sliced watermelon and pineapple",
   },
   {
@@ -36,14 +36,14 @@ export const PHOTOS = [
   { src: "/images/gallery/crackling-rolls.webp", alt: "Two rolled pork roasts with deep golden crackling" },
   { src: "/images/gallery/heat-lamp-pigs.webp", alt: "Whole roast pigs on a carving table under heat lamps" },
   {
-    src: "/images/hero/slide-3.webp",
+    src: "/images/hero/slide-3-b.webp",
     alt: "Takeaway boxes of carved roast pork with crackling, slaw, lime and chilli",
   },
   {
-    src: "/images/hero/slide-4.webp",
+    src: "/images/hero/slide-4-b.webp",
     alt: "Carved spit-roast pork with golden crackling and fresh slaw in a takeaway box",
   },
-  { src: "/images/hero/slide-2.webp", alt: "A whole roast pig with crisp golden skin on a platter of tropical fruit" },
-  { src: "/images/hero/slide-5.webp", alt: "Glazed roast pork ribs with spring onion and a chilli" },
-  { src: "/images/hero/slide-6.webp", alt: "Roast pork with crackling, a fresh carrot salad and a lime half" },
+  { src: "/images/hero/slide-2-b.webp", alt: "A whole roast pig with crisp golden skin on a platter of tropical fruit" },
+  { src: "/images/hero/slide-5-b.webp", alt: "Glazed roast pork ribs with spring onion and a chilli" },
+  { src: "/images/hero/slide-6-b.webp", alt: "Roast pork with crackling, a fresh carrot salad and a lime half" },
 ]
