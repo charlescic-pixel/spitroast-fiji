@@ -14,7 +14,7 @@ export function Story() {
         <div className="relative order-2 lg:order-1">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
             <Image
-              src="/images/story/team-carving.webp"
+              src="/images/story/team-carving-2.webp"
               alt="Two of our team carving a whole roast pig at an event, with sauces lined up on the table"
               fill
               sizes="(min-width: 1024px) 45vw, 92vw"

@@ -1,8 +1,17 @@
 import { describe, expect, it } from "vitest"
 import { checkOrderTime, localClock, openStatus, orderingWindow, todaySlots } from "@/lib/hours"
-import { seedSettings } from "@/lib/seed"
+import type { Settings } from "@/lib/types"
 
-const hours = seedSettings.hours
+// Fixed opening hours for these tests, so they don't change when the restaurant's real hours do.
+const hours: Settings["hours"] = {
+  mon: { closed: true, open: "08:00", close: "22:00" },
+  tue: { closed: false, open: "08:00", close: "22:00" },
+  wed: { closed: false, open: "08:00", close: "22:00" },
+  thu: { closed: false, open: "08:00", close: "22:00" },
+  fri: { closed: false, open: "08:00", close: "23:00" },
+  sat: { closed: false, open: "09:00", close: "23:00" },
+  sun: { closed: false, open: "09:00", close: "16:00" },
+}
 // 2026-11-10 is a Tuesday. Dublin is UTC+0 in November.
 const at = (iso: string) => new Date(iso)
 

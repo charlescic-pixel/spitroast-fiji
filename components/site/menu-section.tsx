@@ -66,7 +66,7 @@ export function MenuSection() {
   return (
     <section id="menu" className="relative scroll-mt-16 bg-paper pt-20 pb-24 md:pt-28">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6">
           <div>
             <p className="eyebrow text-ink-soft">The full menu</p>
             <h2 className="mt-3 font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
