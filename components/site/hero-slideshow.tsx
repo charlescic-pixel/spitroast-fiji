@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /** The photos in the homepage slideshow, in order. Add, remove or reorder them here. */
@@ -20,6 +21,9 @@ export function HeroSlideshow() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
+  const touchStartX = useRef<number | null>(null)
+
+  const go = (delta: number) => setIndex((i) => (i + delta + SLIDES.length) % SLIDES.length)
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -44,13 +48,26 @@ export function HeroSlideshow() {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") go(-1)
+        if (e.key === "ArrowRight") go(1)
+      }}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0].clientX
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return
+        const dx = e.changedTouches[0].clientX - touchStartX.current
+        touchStartX.current = null
+        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1)
+      }}
       role="group"
       aria-roledescription="carousel"
       aria-label="Photos of our food"
     >
-      <div className="relative ml-[4%] aspect-[4/5] w-[96%] sm:aspect-square lg:ml-[6%] lg:w-[min(94%,44rem)]">
-        <div aria-hidden className="absolute inset-0 translate-x-[3.5%] translate-y-[3%] rounded-[2.5rem] bg-brand" />
-        <div className="relative size-full overflow-hidden rounded-[2.5rem] bg-ink shadow-xl ring-1 ring-ink/10">
+      <div className="relative ml-[6%] aspect-square w-[90%] sm:ml-[10%] sm:w-[86%] lg:ml-[6%] lg:w-[min(92%,44rem)]">
+        <div aria-hidden className="absolute inset-[-3%] translate-x-[4%] translate-y-[2%] rounded-full bg-brand" />
+        <div className="relative size-full overflow-hidden rounded-full bg-ink shadow-xl ring-1 ring-ink/10">
           {SLIDES.map((s, i) => (
             <Image
               key={s.src}
@@ -68,7 +85,24 @@ export function HeroSlideshow() {
           ))}
         </div>
 
-        <div className="absolute inset-x-0 bottom-3 flex justify-center">
+        <button
+          type="button"
+          onClick={() => go(-1)}
+          aria-label="Previous photo"
+          className="absolute top-1/2 left-[1%] grid size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-ink shadow-md ring-1 ring-ink/10 backdrop-blur transition hover:bg-paper pointer-coarse:size-12 sm:size-12"
+        >
+          <ChevronLeft className="size-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => go(1)}
+          aria-label="Next photo"
+          className="absolute top-1/2 right-[1%] grid size-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-ink shadow-md ring-1 ring-ink/10 backdrop-blur transition hover:bg-paper pointer-coarse:size-12 sm:size-12"
+        >
+          <ChevronRight className="size-5" />
+        </button>
+
+        <div className="absolute inset-x-0 bottom-[6%] flex justify-center">
           <div className="flex items-center gap-1 rounded-full bg-ink/55 px-2 py-1 backdrop-blur">
             {SLIDES.map((s, i) => (
               <button
