@@ -31,8 +31,8 @@ In Demo Mode a visitor's browser remembers the sample data, so after changing `l
 
 ## Still to do
 
-- **Payment:** the site takes no payment. The plan is M-PAiSA and bank-transfer details shown on the order confirmation, with payment matched to orders by hand.
-- **Orders reach the kitchen:** Supabase is not connected, so Demo Mode orders stay in the customer's browser and `/admin` is open to anyone. A database update is also needed so early-booking prices save.
+- **Payment details:** the site takes no payment itself. After ordering, customers are told to send the amount by M-PAiSA with their order number as the reference, and the vendor presses "Payment received · accept order" in the dashboard. Still needed: the M-PAiSA number and registered name (and any bank details) in `lib/payment.ts`. Also to check: whether Vodafone Fiji offers automatic M-PAiSA payment confirmation for websites.
+- **Connect Supabase (needed before the app and real orders):** create a free Supabase account and follow docs/SETUP.md. Supabase is the online database that makes orders reach the dashboard, protects `/admin` with a sign-in, and shares menu changes with everyone. Right now Supabase is not connected, so Demo Mode orders stay in the customer's browser and `/admin` is open to anyone. A database update is also needed so early-booking prices save.
 - **Contact email** is still a placeholder (`hello@example.com`), and the directions link points to Facebook instead of Google Maps.
 - **Journal text** for Leon's page, and a larger original of his photo and the Our Story photo.
 - **Make it an app:** a real app in the App Store (iPhone) and Google Play, built by wrapping this website. Steps: connect Supabase first so orders work, create the Apple Developer (about US$99 a year) and Google Play (US$25 once) accounts, add a privacy policy page, make the icon and store screenshots, add a native feature such as order notifications (Apple can reject a plain website in a box), then build and submit.
