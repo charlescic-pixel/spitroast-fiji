@@ -8,7 +8,7 @@ import type { Category, Dish, Settings, StorefrontData } from "./types"
 
 export const seedSettings: Settings = {
   name: "Spitroast Fiji",
-  tagline: "Slow-smoked meats & spit roast",
+  tagline: "Slow-smoked spitroast pork",
   description:
     "Smokehouse-style spit roast from Fiji. Meat cooked low and slow over real fire, carved to order and served by the plate or the tray.",
   logoUrl: "/images/spitroast-logo.svg",
