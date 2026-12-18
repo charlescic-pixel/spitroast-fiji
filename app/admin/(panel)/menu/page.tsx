@@ -125,6 +125,16 @@ function Dishes() {
                           {!d.available ? <span className="ml-2 font-semibold text-brand">Sold out</span> : null}
                           {d.featured ? <span className="ml-2">· Featured</span> : null}
                         </span>
+                        {d.bookingPrices?.length ? (
+                          <span className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ink-soft">
+                            {d.bookingPrices.map((t) => (
+                              <span key={t.days} className="tabular whitespace-nowrap">
+                                {t.days} · <span className="font-semibold text-brand">save {t.savePercent}%</span>{" "}
+                                {formatPrice(t.priceCents, settings.currency, settings.locale)}
+                              </span>
+                            ))}
+                          </span>
+                        ) : null}
                       </span>
                     </button>
 

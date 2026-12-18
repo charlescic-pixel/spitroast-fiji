@@ -14,7 +14,14 @@ import { cn } from "@/lib/utils"
 
 const SWATCHES = ["#e8967a", "#eba9b9", "#f1cf74", "#bcd38f", "#a9c2d3", "#d3b493", "#ecc074", "#c7b8e0"]
 
-type Draft = Omit<Dish, "id" | "priceCents"> & { id?: string; price: string; ingredientsText: string }
+type TierDraft = { days: string; savePercent: string; price: string }
+type Draft = Omit<Dish, "id" | "priceCents" | "bookingPrices"> & {
+  id?: string
+  price: string
+  ingredientsText: string
+  /** Early-booking prices as typed in the form. */
+  tiers: TierDraft[]
+}
 
 function toDraft(d: Dish | null, nextPosition: number, categoryId: string | null): Draft {
   if (!d) {
@@ -24,6 +31,7 @@ function toDraft(d: Dish | null, nextPosition: number, categoryId: string | null
       tagline: "",
       description: "",
       price: "",
+      tiers: [],
       imageUrl: null,
       imageAlt: "",
       ingredients: [],
@@ -37,7 +45,13 @@ function toDraft(d: Dish | null, nextPosition: number, categoryId: string | null
       position: nextPosition,
     }
   }
-  return { ...d, price: (d.priceCents / 100).toFixed(2), ingredientsText: d.ingredients.join(", ") }
+  const { bookingPrices, ...rest } = d
+  return {
+    ...rest,
+    price: (d.priceCents / 100).toFixed(2),
+    ingredientsText: d.ingredients.join(", "),
+    tiers: (bookingPrices ?? []).map((t) => ({ days: t.days, savePercent: String(t.savePercent), price: (t.priceCents / 100).toFixed(2) })),
+  }
 }
 
 /** Average colour of a photo, lifted towards white so it works as a pastel placemat. */
@@ -108,11 +122,22 @@ export function DishEditor({
       setErrors({ price: "Enter a price, e.g. 14.50" })
       return
     }
+    const bookingPrices: NonNullable<Dish["bookingPrices"]> = []
+    for (const [i, t] of draft.tiers.entries()) {
+      const cents = parsePriceToCents(t.price)
+      const percent = Number(t.savePercent)
+      if (!t.days.trim() || cents === null || !Number.isInteger(percent) || percent < 0 || percent > 100) {
+        setErrors({ tiers: `Check early-booking row ${i + 1}: a name, a whole-number saving (0–100) and a price.` })
+        return
+      }
+      bookingPrices.push({ days: t.days.trim(), savePercent: percent, priceCents: cents })
+    }
     setSaving(true)
-    const { price: _p, ingredientsText, ...rest } = draft
+    const { price: _p, ingredientsText, tiers: _t, ...rest } = draft
     const res = await saveDish({
       ...rest,
       priceCents,
+      bookingPrices: bookingPrices.length ? bookingPrices : undefined,
       ingredients: ingredientsText.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 20),
       imageAlt: rest.imageAlt || rest.name,
     })
@@ -157,6 +182,38 @@ export function DishEditor({
                 </select>
               </div>
             </div>
+
+            <fieldset>
+              <legend className="text-sm font-medium">Early-booking prices</legend>
+              <p className="mt-1 text-sm text-ink-soft">
+                For dishes booked ahead. The price above is the normal price; add a row for each booking window.
+              </p>
+              <div className="mt-3 space-y-2">
+                {draft.tiers.map((t, i) => (
+                  <div key={i} className="grid grid-cols-[minmax(0,1.4fr)_4.5rem_minmax(0,1fr)_2.5rem] items-end gap-2">
+                    <Text label={i === 0 ? "Booked" : ""} value={t.days} placeholder="30–59 days" onChange={(v) => set("tiers", draft.tiers.map((x, j) => (j === i ? { ...x, days: v } : x)))} />
+                    <Text label={i === 0 ? "Save %" : ""} value={t.savePercent} inputMode="numeric" placeholder="5" onChange={(v) => set("tiers", draft.tiers.map((x, j) => (j === i ? { ...x, savePercent: v } : x)))} />
+                    <Text label={i === 0 ? "Price" : ""} value={t.price} inputMode="decimal" placeholder="0.00" onChange={(v) => set("tiers", draft.tiers.map((x, j) => (j === i ? { ...x, price: v } : x)))} />
+                    <button
+                      type="button"
+                      onClick={() => set("tiers", draft.tiers.filter((_, j) => j !== i))}
+                      aria-label={`Remove early-booking row ${i + 1}`}
+                      className="grid size-11 place-items-center rounded-full text-ink-soft hover:bg-ink/5 hover:text-ink"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+              {errors.tiers ? <p className="mt-2 text-sm font-medium text-brand">{errors.tiers}</p> : null}
+              <button
+                type="button"
+                onClick={() => set("tiers", [...draft.tiers, { days: "", savePercent: "", price: "" }])}
+                className="mt-3 inline-flex h-9 items-center rounded-full px-3 text-sm font-medium text-ink-soft ring-1 ring-ink/15 hover:bg-ink/5 hover:text-ink"
+              >
+                + Add a booking window
+              </button>
+            </fieldset>
 
             <Text
               label="Ingredients"

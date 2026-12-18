@@ -56,6 +56,17 @@ export const dishInputSchema = z.object({
   tagline: text(120),
   description: text(1000),
   priceCents: z.number().int().min(0, "Price can't be negative").max(10000000),
+  /** Early-booking prices, one per booking window. Leave out for dishes with a single price. */
+  bookingPrices: z
+    .array(
+      z.object({
+        days: text(32).min(1, "Name each booking window, e.g. 30–59 days"),
+        savePercent: z.number().int().min(0).max(100),
+        priceCents: z.number().int().min(0).max(10000000),
+      }),
+    )
+    .max(6)
+    .optional(),
   imageUrl: imageUrl.nullable(),
   imageAlt: text(200),
   ingredients: z.array(text(60).min(1)).max(20),
