@@ -21,7 +21,7 @@ export function Wordmark({ className }: { className?: string }) {
   const { settings } = useStore()
   if (settings.logoUrl) {
     return (
-      <span className={cn("relative block h-14 w-48 sm:h-[4.5rem] sm:w-64", className)}>
+      <span className={cn("relative block h-12 w-36 sm:h-[4.5rem] sm:w-64", className)}>
         <Image
           src={settings.logoUrl}
           alt={settings.name}
@@ -60,15 +60,15 @@ export function SiteHeader() {
         scrolled ? "bg-bone/85 shadow-[0_1px_0_var(--line)] backdrop-blur-md" : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center gap-6 px-4 sm:px-8 lg:px-12">
-        <Link href="/" className="-my-2 py-2 text-ink" aria-label="Home">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center gap-3 px-3 sm:gap-6 sm:px-8 lg:px-12">
+        <Link href="/" className="-my-2 shrink-0 py-2 text-ink" aria-label="Home">
           <Wordmark />
         </Link>
         {mode === "demo" ? (
           <Link
             href="/admin"
             title="Demo site: orders are not sent to a restaurant. Open the demo dashboard."
-            className="-ml-3 rounded-full bg-ink/8 px-2.5 py-1 text-[0.6875rem] font-semibold tracking-wider text-ink-soft uppercase transition hover:bg-ink hover:text-paper"
+            className="-ml-1 rounded-full bg-ink/8 px-2.5 py-1 sm:-ml-3 text-[0.6875rem] font-semibold tracking-wider text-ink-soft uppercase transition hover:bg-ink hover:text-paper"
           >
             Demo
           </Link>
@@ -123,7 +123,9 @@ export function SiteHeader() {
               <Wordmark />
             </SheetTitle>
             <SheetClose
-              render={<button type="button" className="grid size-11 place-items-center rounded-full ring-1 ring-ink/15" />}
+              render={
+                <button type="button" className="grid size-11 place-items-center rounded-full ring-1 ring-ink/15" />
+              }
             >
               <X className="size-5" />
               <span className="sr-only">Close navigation</span>

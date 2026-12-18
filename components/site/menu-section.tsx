@@ -179,7 +179,10 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
           <p className="text-center text-xs text-ink-soft">Slide to see all prices</p>
         </div>
       ) : null}
-      <div ref={scroller} className="no-scrollbar -mx-4 overflow-x-auto overscroll-x-contain px-4 sm:mx-0 sm:px-0">
+      <div
+        ref={scroller}
+        className="no-scrollbar relative -mx-4 overflow-x-auto overscroll-x-contain px-4 sm:mx-0 sm:px-0"
+      >
         <table className="w-full min-w-[54rem] table-fixed border-collapse text-left">
           <thead>
             <tr className="border-b border-ink/30 align-top">
