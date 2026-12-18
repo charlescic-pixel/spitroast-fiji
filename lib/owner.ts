@@ -5,11 +5,11 @@
  */
 export const OWNER = {
   /** Shown under the photo, e.g. "Va Cokanasiga". Leave empty to hide. */
-  name: "",
+  name: "Leon Cokanasiga",
   /** Shown beside the name, e.g. "Owner & head chef". */
-  role: "Owner & head chef",
+  role: "Co-owner + exec chef",
   /** The write-up, one string per paragraph. */
   blurb: [] as string[],
-  photo: "/images/owner/owner-chef.webp",
+  photo: "/images/owner/owner-chef-2.webp",
   photoAlt: "The owner of Spitroast Fiji in a black apron and cap, giving a thumbs up over a tray of carved roast pork",
 }

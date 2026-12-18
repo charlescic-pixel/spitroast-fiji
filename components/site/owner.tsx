@@ -14,9 +14,9 @@ export function Owner() {
           Back to home
         </Link>
 
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+        <div className="mt-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
           <div className="mx-auto w-full max-w-md lg:max-w-none">
-            <div className="relative aspect-[800/1053] overflow-hidden rounded-[2rem] bg-ink/5 ring-1 ring-ink/10">
+            <div className="relative aspect-[800/1045] overflow-hidden rounded-[2rem] bg-ink/5 ring-1 ring-ink/10">
               <Image
                 src={OWNER.photo}
                 alt={OWNER.photoAlt}
@@ -28,14 +28,18 @@ export function Owner() {
             </div>
           </div>
 
-          <div>
-            <p className="eyebrow text-ink-soft">Get to know the owner</p>
-            <h1 className="mt-3 font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[0.98] tracking-[-0.02em] text-balance">
-              {OWNER.name || "Meet the owner"}
+          <div className="flex flex-col">
+            <p className="eyebrow text-ink-soft">People</p>
+            <h1 className="mt-4 max-w-xl text-[clamp(1.05rem,2.4vw,1.5rem)] leading-snug font-medium tracking-[0.1em] text-balance text-ink uppercase">
+              {OWNER.name ? (
+                <>
+                  {OWNER.name}, <span className="whitespace-nowrap">{OWNER.role}</span>
+                </>
+              ) : (
+                "Get to know the owner"
+              )}
             </h1>
-            {OWNER.name && OWNER.role ? <p className="mt-3 text-lg text-ink-soft">{OWNER.role}</p> : null}
-
-            <div className="mt-8 max-w-xl space-y-5 text-[1.0625rem] leading-relaxed text-ink-soft">
+            <div className="my-auto max-w-xl space-y-5 py-8 text-[1.0625rem] leading-relaxed text-ink-soft">
               {hasBlurb ? OWNER.blurb.map((p, i) => <p key={i}>{p}</p>) : <p>The owner&apos;s story is coming soon.</p>}
             </div>
           </div>
