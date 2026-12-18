@@ -18,7 +18,7 @@ export function Visit() {
       <div className="mx-auto max-w-[1440px] px-4 py-20 sm:px-8 md:py-28 lg:px-12">
         <p className="eyebrow text-ink-soft">Visit & contact</p>
         <h2 className="mt-3 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.25rem)] leading-[0.98] tracking-[-0.02em]">
-          Come to the counter, or let us come to you.
+          Come to us, or let us come to you.
         </h2>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
