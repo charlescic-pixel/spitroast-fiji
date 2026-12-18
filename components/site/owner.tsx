@@ -16,7 +16,7 @@ export function Owner() {
 
         <div className="mt-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
           <div className="mx-auto w-full max-w-md lg:max-w-none">
-            <div className="relative aspect-[800/1045] overflow-hidden rounded-[2rem] bg-ink/5 ring-1 ring-ink/10">
+            <div className="relative aspect-[800/1045] overflow-hidden bg-ink/5 ring-1 ring-ink/10">
               <Image
                 src={OWNER.photo}
                 alt={OWNER.photoAlt}
