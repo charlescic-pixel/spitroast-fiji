@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight } from "lucide-react"
+import { useStore } from "@/components/providers/store-provider"
 import { PHOTOS } from "@/lib/photos"
 import { cn } from "@/lib/utils"
 
@@ -46,6 +47,7 @@ const LEAVING: Pose = {
 }
 
 export function HeroSlideshow() {
+  const { dishes, categories } = useStore()
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -68,6 +70,14 @@ export function HeroSlideshow() {
     const timer = setTimeout(() => setIndex((i) => (i + 1) % SLIDES.length), SECONDS_PER_SLIDE * 1000)
     return () => clearTimeout(timer)
   }, [index, paused, reducedMotion])
+
+  // Menu item names run in a ring around the front photo. They start from a different dish on every slide.
+  const extraIds = new Set(categories.filter((c) => /side|drink/i.test(c.name)).map((c) => c.id))
+  const menu = dishes.filter((d) => d.available && !(d.categoryId && extraIds.has(d.categoryId)))
+  let ringText = ""
+  for (let k = 0; k < menu.length && ringText.length < 138; k++) {
+    ringText += `${menu[(index + k) % menu.length].name.toUpperCase()}\u00A0\u00A0\u00A0·\u00A0\u00A0\u00A0`
+  }
 
   return (
     <div
@@ -107,7 +117,7 @@ export function HeroSlideshow() {
                 aria-hidden={offset !== 0}
                 onClick={offset === 1 || offset === 2 ? () => setIndex(i) : undefined}
                 className={cn(
-                  "absolute top-1/2 left-0 aspect-square w-[86%] overflow-hidden rounded-full shadow-xl",
+                  "absolute top-1/2 left-[4%] aspect-square w-[78%] overflow-hidden rounded-full shadow-xl",
                   "transition-[transform,opacity,filter] duration-700 ease-in-out motion-reduce:transition-none",
                   (offset === 1 || offset === 2) && "cursor-pointer",
                 )}
@@ -131,6 +141,33 @@ export function HeroSlideshow() {
             )
           })}
         </div>
+
+        {/* The ring of menu text; it sits just outside the front photo and turns slowly. */}
+        {ringText ? (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-[-1%] left-[-3%] z-40 aspect-square w-[92%] motion-safe:animate-ring-spin"
+          >
+            <svg
+              key={index}
+              viewBox="0 0 200 200"
+              className="size-full motion-safe:animate-[card-in_700ms_ease-out_both]"
+            >
+              <defs>
+                <path id="ring-path" d="M100 100m-93 0a93 93 0 1 1 186 0a93 93 0 1 1-186 0" />
+              </defs>
+              <text
+                fill="currentColor"
+                className="text-ink-soft"
+                style={{ fontSize: 5.6, fontWeight: 600, letterSpacing: "0.12em" }}
+              >
+                <textPath href="#ring-path" textLength="584" lengthAdjust="spacing">
+                  {ringText}
+                </textPath>
+              </text>
+            </svg>
+          </div>
+        ) : null}
 
         {/* Controls sit below the photos, not over them. */}
         <div className="mt-2 flex w-[86%] items-center justify-center gap-3 sm:gap-4">
