@@ -40,7 +40,7 @@ export const seedSettings: Settings = {
   deliveryNote: "Whole pig roasts are booked ahead: call 918 5157. Book up to 90 days in advance and save up to 15%.",
   heroTitle: "Satisfy your crackle pork cravings",
   heroIntro:
-    "Smoky spitroast pork carved to order, with hearty sides on the plate. Eat in, take it away, or order a tray for the whole crew.",
+    "Smoky spitroast pork carved to order, with hearty sides on the plate. Order a tray for the whole crew?",
   storyTitle: "It started with one small fire.",
   storyBody:
     "It began the way good things do: quietly, at home, with two people and a dream. In Lami Town, Suva, a husband and wife opened their own door to the world.\n\nA decade in the food industry had taught them the craft, but it was always someone else's table. So they stepped out on their own, and gave their little flame a name: Spitroast Fiji.\n\nFamily owned, family run, and still true to where it began. Pork turned slowly over the fire, until the skin crackles and the meat falls tender.",
