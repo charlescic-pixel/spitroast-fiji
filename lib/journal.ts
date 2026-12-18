@@ -13,7 +13,7 @@ export const JOURNAL: JournalEntry[] = [
     href: "/journal/people",
     title: "People",
     date: "December 18, 2026",
-    blurb: "Meet Leon Cokanasiga, co-owner and exec chef.",
+    blurb: "EXEC CHEF: LEON COKANASIGA",
     image: "/images/owner/owner-chef-3.webp",
     imageAlt: "Leon Cokanasiga in a black apron and cap, giving a thumbs up over a tray of carved roast pork",
   },

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Journal" }
 
 export default function JournalPage() {
   return (
-    <section className="bg-bone font-[family-name:var(--font-journal)]">
+    <section className="bg-bone font-[family-name:var(--font-journal)] uppercase">
       <div className="mx-auto max-w-[1440px] px-4 pt-28 pb-20 sm:px-8 md:pt-32 md:pb-28 lg:px-12">
         <Link href="/" className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft hover:text-ink">
           <ArrowLeft className="size-4" />
@@ -35,12 +35,9 @@ export default function JournalPage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
-                <p className="eyebrow mt-5 text-ink-soft">{e.date}</p>
-                <h2 className="mt-2 text-base leading-snug font-medium tracking-[0.1em] text-ink uppercase">
-                  {e.title}
-                </h2>
-                <p className="mt-3 truncate text-[0.8125rem] leading-relaxed text-ink-soft">{e.blurb}</p>
-                <span className="mt-4 inline-block text-sm font-medium text-ink underline underline-offset-4">
+                <p className="eyebrow mt-5 font-normal text-ink">{e.date}</p>
+                <p className="mt-2 truncate text-[0.8125rem] leading-relaxed font-normal text-ink">{e.blurb}</p>
+                <span className="mt-4 inline-block text-xs font-normal text-ink underline underline-offset-4">
                   Read more
                 </span>
               </Link>
