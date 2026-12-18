@@ -75,7 +75,7 @@ export function MenuSection() {
           </div>
           <p className="max-w-sm text-ink-soft">
             {settings.orderingEnabled
-              ? `Order for ${[settings.pickupEnabled && "pickup", settings.deliveryEnabled && "delivery"].filter(Boolean).join(" or ")}. Pay when you collect${settings.deliveryEnabled ? " or on delivery" : ""}.`
+              ? `Order for ${[settings.pickupEnabled && "pickup", settings.deliveryEnabled && "delivery"].filter(Boolean).join(" or ")}. Pay before ${settings.deliveryEnabled ? "delivery or " : ""}collection.`
               : "Online ordering is paused right now — the menu is here so you can plan your visit."}
           </p>
         </div>
