@@ -4,7 +4,7 @@ The website and order dashboard for **Spitroast Fiji**, a family-run spit-roast 
 
 **Live site: [spitroast-fiji.vercel.app](https://spitroast-fiji.vercel.app)** (Demo Mode, hosted on Vercel; it redeploys automatically whenever `main` is pushed to GitHub).
 
-**Business details:** Spitroast Shack, Lami, Fiji · phone 918-5157 · open 10:00-16:00 every day · prices in FJD.
+**Business details:** 1a Lami Town, Lami, Fiji · phone 918-5157 · open 10:00-16:00 every day · prices in FJD.
 
 ## What the site has
 
