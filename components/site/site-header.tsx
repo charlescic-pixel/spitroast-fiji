@@ -22,7 +22,7 @@ export function Wordmark({ className }: { className?: string }) {
   const { settings } = useStore()
   if (settings.logoUrl) {
     return (
-      <span className={cn("relative block h-11 w-32 sm:h-[4.5rem] sm:w-64", className)}>
+      <span className={cn("relative block h-12 w-36 sm:h-20 sm:w-64", className)}>
         <Image
           src={settings.logoUrl}
           alt={settings.name}
@@ -61,7 +61,7 @@ export function SiteHeader() {
         scrolled ? "bg-bone/85 shadow-[0_1px_0_var(--line)] backdrop-blur-md" : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center gap-3 px-3 sm:gap-6 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-16 sm:h-24 max-w-[1440px] items-center gap-3 px-3 sm:gap-6 sm:px-8 lg:px-12">
         <Link href="/" className="-my-2 shrink-0 py-2 text-ink" aria-label="Home">
           <Wordmark />
         </Link>
@@ -121,7 +121,7 @@ export function SiteHeader() {
         <SheetContent side="top" showCloseButton={false} className="border-0 bg-bone px-4 pt-3 pb-8">
           <div className="flex h-12 items-center justify-between">
             <SheetTitle className="text-ink">
-              <Wordmark />
+              <Wordmark className="h-11 w-32 sm:h-11 sm:w-32" />
             </SheetTitle>
             <SheetClose
               render={

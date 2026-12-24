@@ -11,7 +11,7 @@ export function Hero() {
   const fulfillment = [settings.pickupEnabled && "pickup", settings.deliveryEnabled && "delivery"].filter(Boolean)
 
   return (
-    <section className="grain relative overflow-hidden pt-20">
+    <section className="grain relative overflow-hidden pt-16 sm:pt-24">
       <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 pt-10 pb-6 sm:px-8 md:pt-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:px-12 lg:pt-6 lg:pb-16">
         <div className="relative z-10 max-w-2xl">
           <p className="eyebrow text-ink-soft">
