@@ -4,7 +4,7 @@ export const PAYMENT = {
   mpaisa: {
     // The number customers send M-PAiSA to, and the name it is registered under.
     number: "+679 918 5157",
-    name: "Leon Jackson Cokanasiga",
+    name: "Leon Cokanasiga",
   },
   bank: {
     bankName: "",
