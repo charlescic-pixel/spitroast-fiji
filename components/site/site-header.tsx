@@ -16,6 +16,7 @@ const LINKS = [
   { href: "/#visit", label: "Visit" },
   { href: "/gallery", label: "Gallery" },
   { href: "/journal", label: "Journal" },
+  { href: "/merchandise", label: "Merchandise" },
 ]
 
 export function Wordmark({ className }: { className?: string }) {

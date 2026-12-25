@@ -4,11 +4,7 @@ import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { MERCH } from "@/lib/merchandise"
 
-// Not in the menu bar and hidden from search engines: people only get here from a link you share.
-export const metadata: Metadata = {
-  title: "Merchandise",
-  robots: { index: false, follow: false },
-}
+export const metadata: Metadata = { title: "Merchandise" }
 
 export default function MerchandisePage() {
   return (
