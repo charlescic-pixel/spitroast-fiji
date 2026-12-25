@@ -18,9 +18,6 @@ export default function MerchandisePage() {
         <h1 className="mt-10 text-center text-[clamp(1.1rem,2.6vw,1.5rem)] font-medium tracking-[0.1em] text-ink uppercase">
           Spitroast merchandise
         </h1>
-        <p className="mx-auto mt-4 max-w-6xl text-center text-[0.875rem] leading-relaxed text-ink-soft">
-          Wear the spitroast. Ask us in the restaurant to pick up your order.
-        </p>
 
         <ul className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-14">
           {MERCH.map((m) => (
