@@ -117,19 +117,29 @@ export function MenuSection() {
                 {g.note ? <p className="mt-1 text-sm text-ink-soft">{g.note}</p> : null}
               </div>
             </div>
-            {g.dishes.every((d) => d.bookingPrices?.length) ? (
-              <BookingTable dishes={g.dishes} />
-            ) : (
-              <ul className="grid gap-x-10 xl:grid-cols-2">
-                {g.dishes.map((d) => (
-                  <MenuRow key={d.id} dish={d} />
-                ))}
-              </ul>
-            )}
+            <MenuGroupDishes dishes={g.dishes} />
           </div>
         ))}
       </div>
     </section>
+  )
+}
+
+/** Dishes with booking windows go in the price table; any dish without one goes in a plain list below it. */
+function MenuGroupDishes({ dishes }: { dishes: Dish[] }) {
+  const booked = dishes.filter((d) => d.bookingPrices?.length)
+  const plain = dishes.filter((d) => !d.bookingPrices?.length)
+  return (
+    <div className="min-w-0">
+      {booked.length ? <BookingTable dishes={booked} /> : null}
+      {plain.length ? (
+        <ul className={cn("grid gap-x-10 xl:grid-cols-2", booked.length && "mt-8 border-t border-line")}>
+          {plain.map((d) => (
+            <MenuRow key={d.id} dish={d} />
+          ))}
+        </ul>
+      ) : null}
+    </div>
   )
 }
 
