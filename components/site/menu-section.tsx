@@ -117,7 +117,7 @@ export function MenuSection() {
                 {g.note ? <p className="mt-1 text-sm text-ink-soft">{g.note}</p> : null}
               </div>
             </div>
-            <MenuGroupDishes dishes={g.dishes} />
+            <MenuGroupDishes id={g.id} name={g.name} dishes={g.dishes} />
           </div>
         ))}
       </div>
@@ -125,22 +125,26 @@ export function MenuSection() {
   )
 }
 
-/** Dishes with booking windows go in the price table; any dish without one goes in a plain list below it. */
-function MenuGroupDishes({ dishes }: { dishes: Dish[] }) {
-  const booked = dishes.filter((d) => d.bookingPrices?.length)
-  const plain = dishes.filter((d) => !d.bookingPrices?.length)
-  return (
-    <div className="min-w-0">
-      {booked.length ? <BookingTable dishes={booked} /> : null}
-      {plain.length ? (
-        <ul className={cn("grid gap-x-10 xl:grid-cols-2", booked.length && "mt-8 border-t border-line")}>
-          {plain.map((d) => (
-            <MenuRow key={d.id} dish={d} />
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  )
+/** Sides and drinks never use booking windows, so they always stay a plain list. */
+const PLAIN_CATEGORY = /^(cat-)?(sides?|drinks?)$/i
+
+/**
+ * Every other category is a price table. A dish with no booking window (e.g. a newly added chicken)
+ * stays in the table: normal price, and a dash under the early-booking columns.
+ */
+function MenuGroupDishes({ id, name, dishes }: { id: string; name: string; dishes: Dish[] }) {
+  const plainCategory = PLAIN_CATEGORY.test(id.trim()) || PLAIN_CATEGORY.test(name.trim())
+  const hasWindows = dishes.some((d) => d.bookingPrices?.length)
+  if (plainCategory || !hasWindows) {
+    return (
+      <ul className="grid gap-x-10 xl:grid-cols-2">
+        {dishes.map((d) => (
+          <MenuRow key={d.id} dish={d} />
+        ))}
+      </ul>
+    )
+  }
+  return <BookingTable dishes={dishes} />
 }
 
 /** Dishes with early-booking prices, laid out like a price list: one column per booking window. */
@@ -149,7 +153,7 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
   const { lines } = useCart()
   const { openDish } = useDishDialog()
   const fmt = (c: number) => formatPrice(c, settings.currency, settings.locale)
-  const tiers = dishes[0].bookingPrices ?? []
+  const tiers = dishes.find((d) => d.bookingPrices?.length)?.bookingPrices ?? []
   const best = tiers.length - 1
 
   // A slider line above the table that always shows when the table is wider than the screen,
@@ -193,10 +197,10 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
         ref={scroller}
         className="no-scrollbar relative -mx-4 overflow-x-auto overscroll-x-contain px-4 sm:mx-0 sm:px-0"
       >
-        <table className="w-full min-w-[54rem] table-fixed border-collapse text-left">
+        <table className="w-full min-w-[63rem] table-fixed sm:min-w-[54rem] border-collapse text-left">
           <thead>
             <tr className="border-b border-ink/30 align-top">
-              <th scope="col" className="pr-4 pb-3 text-xs font-semibold tracking-wider text-ink-soft uppercase">
+              <th scope="col" className="w-72 pr-4 pb-3 text-xs sm:w-auto font-semibold tracking-wider text-ink-soft uppercase">
                 Package
               </th>
               <th
@@ -269,18 +273,21 @@ function BookingTable({ dishes }: { dishes: Dish[] }) {
                   >
                     {fmt(d.priceCents)}
                   </td>
-                  {(d.bookingPrices ?? []).map((t, i) => (
-                    <td
-                      key={t.days}
-                      className={cn(
-                        "tabular px-5 py-4 text-right text-[0.9375rem] font-medium",
-                        i === best ? "text-brand" : "text-ink",
-                        !d.available && "opacity-50",
-                      )}
-                    >
-                      {fmt(t.priceCents)}
-                    </td>
-                  ))}
+                  {tiers.map((tier, i) => {
+                    const t = d.bookingPrices?.find((b) => b.days === tier.days)
+                    return (
+                      <td
+                        key={tier.days}
+                        className={cn(
+                          "tabular px-5 py-4 text-right text-[0.9375rem] font-medium",
+                          i === best ? "text-brand" : "text-ink",
+                          !d.available && "opacity-50",
+                        )}
+                      >
+                        {t ? fmt(t.priceCents) : <span className="text-ink-soft">–</span>}
+                      </td>
+                    )
+                  })}
                   <td className="py-4 pr-1.5 pl-2 text-right">
                     {canOrder ? (
                       <button
