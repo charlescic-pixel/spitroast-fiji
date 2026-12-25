@@ -14,7 +14,7 @@ export const seedSettings: Settings = {
   logoUrl: "/images/spitroast-logo.svg",
   // TODO: replace the email placeholder with the real one.
   phone: "+679 918 5157",
-  email: "hello@example.com",
+  email: "lj0254097@gmail.com",
   addressLine: "1A Lami Town",
   city: "Lami, Fiji",
   postcode: "",
