@@ -1,36 +1,43 @@
 import type { Metadata, Viewport } from "next"
-import { Alfa_Slab_One, Barlow, DM_Mono, Great_Vibes } from "next/font/google"
+import localFont from "next/font/local"
 import { Toaster } from "sonner"
 import { getStorefrontData } from "@/lib/data/storefront"
 import "./globals.css"
 
-const slab = Alfa_Slab_One({
+// Fonts are saved in app/fonts, so the site never has to download them (works offline too).
+const slab = localFont({
+  src: "./fonts/alfa-slab-one-400.woff2",
   variable: "--font-slab",
-  subsets: ["latin"],
   weight: "400",
   display: "swap",
 })
 
 /** The flowing script from the logo, used for the restaurant name in the footer. */
-const script = Great_Vibes({
+const script = localFont({
+  src: "./fonts/great-vibes-400.woff2",
   variable: "--font-script",
-  subsets: ["latin"],
   weight: "400",
   display: "swap",
 })
 
 /** The typewriter-style font used for the Journal Q&A. */
-const mono = DM_Mono({
+const mono = localFont({
+  src: [
+    { path: "./fonts/dm-mono-400.woff2", weight: "400" },
+    { path: "./fonts/dm-mono-500.woff2", weight: "500" },
+  ],
   variable: "--font-journal",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 })
 
-const barlow = Barlow({
+const barlow = localFont({
+  src: [
+    { path: "./fonts/barlow-400.woff2", weight: "400" },
+    { path: "./fonts/barlow-500.woff2", weight: "500" },
+    { path: "./fonts/barlow-600.woff2", weight: "600" },
+    { path: "./fonts/barlow-700.woff2", weight: "700" },
+  ],
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 })
 
