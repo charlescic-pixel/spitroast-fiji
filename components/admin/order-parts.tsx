@@ -205,7 +205,7 @@ export function OrderDetail({ order, settings }: { order: Order; settings: Setti
           className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 text-[0.9375rem] font-medium ring-1 ring-ink/20"
         >
           <MessageSquareText className="size-4" />
-          Text customer: order received
+          Text customer: payment and order received
         </a>
       ) : null}
 

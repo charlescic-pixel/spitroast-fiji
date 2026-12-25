@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Loader2, Trash2 } from "lucide-react"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
@@ -98,6 +98,8 @@ export function DishEditor({
   const [draft, setDraft] = useState<Draft>(() => toDraft(dish, dishes.length, defaultCategoryId))
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
+  const hasErrors = Object.values(errors).some(Boolean)
 
   useEffect(() => {
     if (open) {
@@ -115,19 +117,34 @@ export function DishEditor({
   }
   const toggle = <T extends string>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
 
+  /** Scroll the form up to the first field with a problem, so a failed save is never silent. */
+  function showFirstError() {
+    requestAnimationFrame(() => {
+      formRef.current
+        ?.querySelector<HTMLElement>('[aria-invalid="true"], [data-form-error]')
+        ?.scrollIntoView({ behavior: "smooth", block: "center" })
+    })
+  }
+
   async function save(e: React.FormEvent) {
     e.preventDefault()
     const priceCents = parsePriceToCents(draft.price)
-    if (priceCents === null) {
-      setErrors({ price: "Enter a price, e.g. 14.50" })
+    const missing: Record<string, string> = {}
+    if (!draft.name.trim()) missing.name = "Give the dish a name"
+    if (priceCents === null) missing.price = "Enter a price, e.g. 14.50"
+    if (Object.keys(missing).length) {
+      setErrors(missing)
+      showFirstError()
       return
     }
+    if (priceCents === null) return
     const bookingPrices: NonNullable<Dish["bookingPrices"]> = []
     for (const [i, t] of draft.tiers.entries()) {
       const cents = parsePriceToCents(t.price)
       const percent = Number(t.savePercent)
       if (!t.days.trim() || cents === null || !Number.isInteger(percent) || percent < 0 || percent > 100) {
         setErrors({ tiers: `Check early-booking row ${i + 1}: a name, a whole-number saving (0–100) and a price.` })
+        showFirstError()
         return
       }
       bookingPrices.push({ days: t.days.trim(), savePercent: percent, priceCents: cents })
@@ -143,7 +160,10 @@ export function DishEditor({
     })
     setSaving(false)
     if (res.ok) onOpenChange(false)
-    else setErrors(res.fields ?? {})
+    else {
+      setErrors(res.fields ?? {})
+      showFirstError()
+    }
   }
 
   return (
@@ -152,7 +172,7 @@ export function DishEditor({
         side={wide ? "right" : "bottom"}
         className={cn("gap-0 border-0 bg-paper p-0", wide ? "w-full sm:max-w-xl" : "max-h-[94svh] rounded-t-3xl")}
       >
-        <form onSubmit={save} className="flex min-h-0 flex-1 flex-col" noValidate>
+        <form ref={formRef} onSubmit={save} className="flex min-h-0 flex-1 flex-col" noValidate>
           <div className="border-b border-line px-5 py-5 sm:px-7">
             <SheetTitle className="font-display text-2xl font-normal">{dish ? `Edit ${dish.name}` : "New dish"}</SheetTitle>
             <SheetDescription>Changes appear on the website as soon as you save.</SheetDescription>
@@ -205,7 +225,7 @@ export function DishEditor({
                   </div>
                 ))}
               </div>
-              {errors.tiers ? <p className="mt-2 text-sm font-medium text-brand">{errors.tiers}</p> : null}
+              {errors.tiers ? <p data-form-error className="mt-2 text-sm font-medium text-brand">{errors.tiers}</p> : null}
               <button
                 type="button"
                 onClick={() => set("tiers", [...draft.tiers, { days: "", savePercent: "", price: "" }])}
@@ -302,7 +322,12 @@ export function DishEditor({
                 Delete
               </button>
             ) : null}
-            <button type="button" onClick={() => onOpenChange(false)} className="ml-auto h-11 rounded-full px-4 text-sm font-medium">
+            {hasErrors ? (
+              <p role="alert" className="ml-auto text-sm font-medium text-destructive">
+                Some details need fixing
+              </p>
+            ) : null}
+            <button type="button" onClick={() => onOpenChange(false)} className={cn("h-11 rounded-full px-4 text-sm font-medium", !hasErrors && "ml-auto")}>
               Cancel
             </button>
             <button type="submit" disabled={saving} className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper disabled:opacity-60">
