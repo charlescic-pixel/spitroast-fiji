@@ -8,17 +8,10 @@ import { toast } from "sonner"
 import { Switch } from "@/components/ui/switch"
 import { useAdmin, useAdminData } from "@/components/admin/admin-provider"
 import { StatusBadge, timeAgo, useNow } from "@/components/admin/order-parts"
+import { dayKey, SalesChart } from "@/components/admin/sales-chart"
 import { describeStatus, localClock, openStatus } from "@/lib/hours"
 import { formatPrice } from "@/lib/money"
 import { ACTIVE_STATUSES } from "@/lib/order-status"
-
-function dayKey(iso: string | Date, timeZone: string) {
-  try {
-    return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso))
-  } catch {
-    return new Date(iso).toISOString().slice(0, 10)
-  }
-}
 
 function OverviewPage() {
   const { settings, orders, dishes } = useAdminData()
@@ -113,6 +106,10 @@ function OverviewPage() {
           </div>
         ))}
       </dl>
+
+      <div className="mt-6">
+        <SalesChart orders={orders} settings={settings} now={now} />
+      </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
         {/* Active orders */}
